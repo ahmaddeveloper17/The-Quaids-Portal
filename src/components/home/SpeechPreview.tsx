@@ -23,23 +23,14 @@ export function SpeechPreview() {
       aria-labelledby="speeches-preview-title"
       className="relative isolate scroll-mt-24 overflow-hidden bg-emerald py-[var(--section-y)] text-ivory"
     >
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_10%,_rgba(198,161,91,0.12),_transparent_45%),radial-gradient(ellipse_at_85%_90%,_rgba(1,65,28,0.55),_transparent_55%),linear-gradient(180deg,_#09251b_0%,_#061a13_100%)]"
-      />
-      <div
-        aria-hidden
-        className="bg-editorial-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)] opacity-40"
-      />
-
       <Container size="wide">
         <AnimatedSection className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <SectionKicker>IV · In His Own Words · Verified Transcripts</SectionKicker>
+            <SectionKicker>In His Own Words · Verified Transcripts</SectionKicker>
             <h2 id="speeches-preview-title" className="mt-5 font-display text-h2 text-ivory">
               <RevealText text="The voice of a new nation." />
             </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory/70">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory/75">
               Excerpts from Jinnah&apos;s addresses to the first Constituent Assembly of Pakistan,
               reproduced from the official transcript published by the National Assembly of
               Pakistan.
@@ -47,7 +38,7 @@ export function SpeechPreview() {
           </div>
           <Link
             href="/speeches"
-            className="group inline-flex shrink-0 items-center gap-3 self-start text-xs font-medium tracking-[0.18em] text-gold uppercase transition-colors hover:text-gold-light lg:self-auto lg:pb-1"
+            className="group inline-flex shrink-0 items-center gap-3 self-start text-xs font-medium tracking-[0.16em] text-gold uppercase transition-colors hover:text-gold-light lg:self-auto lg:pb-1"
           >
             Explore the speeches archive
             <ArrowRight
@@ -58,37 +49,32 @@ export function SpeechPreview() {
           </Link>
         </AnimatedSection>
 
-        <div className="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
-          <AnimatedSection>
-            <article className="relative flex h-full flex-col overflow-hidden border border-gold/25 bg-gradient-to-br from-pakistan-green/35 via-deep-green/70 to-deep-green p-8 shadow-deep md:p-12">
-              <span
-                aria-hidden
-                className="pointer-events-none absolute top-7 right-8 font-display text-[5rem] leading-none text-gold/10 select-none md:text-[7rem]"
-              >
-                I
-              </span>
-              <div className="relative flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.625rem] font-medium tracking-[0.24em] text-gold uppercase">
-                <span className="inline-flex items-center gap-1.5 border border-gold/30 bg-gold/10 px-2.5 py-1 tracking-[0.16em] text-gold">
-                  <BadgeCheck aria-hidden className="size-3.5" strokeWidth={1.75} />
+        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-14">
+          <AnimatedSection className="lg:col-span-7">
+            <article className="flex h-full flex-col">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-kicker font-medium uppercase">
+                <span className="inline-flex items-center gap-1.5 text-gold">
+                  <BadgeCheck aria-hidden className="size-4" strokeWidth={1.75} />
                   Verified transcript
                 </span>
-                <span className="text-ivory/65">{address.dateLabel}</span>
+                <span aria-hidden className="h-px w-6 bg-gold/40" />
+                <span className="text-ivory/70">{address.dateLabel}</span>
               </div>
 
-              <blockquote className="relative mt-8 max-w-3xl">
-                <p className="font-display text-[clamp(1.4rem,2.3vw,2rem)] leading-[1.4] text-ivory italic">
+              <blockquote className="mt-7 max-w-3xl">
+                <p className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] leading-[1.45] text-ivory italic">
                   “{address.excerpt}”
                 </p>
               </blockquote>
 
               <div className="mt-8 flex items-start gap-4 border-t border-gold/15 pt-6">
-                <span aria-hidden className="mt-2 h-px w-10 shrink-0 bg-gold/70" />
+                <span aria-hidden className="mt-2.5 h-px w-8 shrink-0 bg-gold/70" />
                 <div>
                   <p className="font-display text-lg text-ivory">Muhammad Ali Jinnah</p>
-                  <p className="mt-1 text-xs leading-relaxed text-ivory/65">
+                  <p className="mt-1 text-xs leading-relaxed text-ivory/70">
                     {address.title} · {address.location}
                   </p>
-                  <p className="mt-3 max-w-xl text-xs leading-relaxed text-ivory/60">
+                  <p className="mt-3 max-w-xl text-xs leading-relaxed text-ivory/65">
                     {address.transcriptStatus}
                   </p>
                 </div>
@@ -98,7 +84,7 @@ export function SpeechPreview() {
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                   <Link
                     href="/speeches"
-                    className="group inline-flex items-center gap-2 text-[0.6875rem] font-medium tracking-[0.18em] text-gold uppercase transition-colors hover:text-gold-light"
+                    className="group inline-flex items-center gap-2 text-[0.6875rem] font-medium tracking-[0.16em] text-gold uppercase transition-colors hover:text-gold-light"
                   >
                     Read the full address
                     <ArrowUpRight
@@ -111,7 +97,7 @@ export function SpeechPreview() {
                     href={address.originalSourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[0.6875rem] tracking-[0.14em] text-ivory/65 uppercase underline underline-offset-4 transition-colors hover:text-gold"
+                    className="inline-flex items-center gap-1.5 text-[0.6875rem] tracking-[0.12em] text-ivory/70 uppercase underline underline-offset-4 transition-colors hover:text-gold"
                   >
                     Official transcript
                     <ArrowUpRight aria-hidden className="size-3" strokeWidth={1.75} />
@@ -122,17 +108,17 @@ export function SpeechPreview() {
             </article>
           </AnimatedSection>
 
-          <AnimatedSection delay={0.1} className="h-full">
-            <article className="flex h-full flex-col overflow-hidden border border-gold/15 bg-gradient-to-b from-[#0a241a] to-deep-green shadow-deep">
-              <div className="relative bg-deep-green p-3 pb-0">
+          <AnimatedSection delay={0.1} className="h-full lg:col-span-5">
+            <article className="flex h-full flex-col border border-gold/15 bg-[#071d15]">
+              <div className="relative p-2">
                 <ImageWithCredit
                   src={reply.image.src}
                   alt={reply.image.alt}
                   width={reply.image.width}
                   height={reply.image.height}
-                  sizes="(min-width: 1024px) 28rem, 92vw"
+                  sizes="(min-width: 1024px) 34vw, 92vw"
                   className="aspect-[4/3] w-full object-cover saturate-[0.82]"
-                  containerClassName="[&_figcaption]:px-1 [&_figcaption]:pb-1 [&_figcaption]:text-ivory/70"
+                  containerClassName="[&_figcaption]:px-1 [&_figcaption]:text-ivory/70"
                   caption={reply.imageCredit.sourceTitle}
                   credit={`${reply.imageCredit.license} · ${reply.imageCredit.institution}`}
                   creditUrl={reply.imageCredit.sourceUrl}
@@ -140,23 +126,23 @@ export function SpeechPreview() {
               </div>
 
               <div className="flex flex-1 flex-col p-7 md:p-8">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.625rem] font-medium tracking-[0.2em] uppercase">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-kicker font-medium uppercase">
                   <span className="text-gold">{reply.dateLabel}</span>
-                  <span aria-hidden className="size-1 rotate-45 bg-gold/50" />
-                  <span className="text-ivory/60">Constituent Assembly, Karachi</span>
+                  <span aria-hidden className="h-px w-5 bg-gold/40" />
+                  <span className="text-ivory/70">Constituent Assembly, Karachi</span>
                 </div>
 
                 <h3 className="mt-4 font-display text-xl leading-snug text-ivory md:text-2xl">
                   {reply.title}
                 </h3>
 
-                <blockquote className="mt-5 border-l-2 border-gold/60 pl-5">
-                  <p className="font-display text-lg leading-relaxed text-ivory/80 italic">
+                <blockquote className="mt-5 border-l border-gold/60 pl-5">
+                  <p className="font-display text-lg leading-relaxed text-ivory/85 italic">
                     “{reply.excerpt}”
                   </p>
                 </blockquote>
 
-                <p className="mt-6 text-xs leading-relaxed text-ivory/60">
+                <p className="mt-6 text-xs leading-relaxed text-ivory/65">
                   {reply.transcriptStatus}.
                 </p>
 
@@ -164,7 +150,7 @@ export function SpeechPreview() {
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                     <Link
                       href="/speeches"
-                      className="group inline-flex items-center gap-2 text-[0.6875rem] font-medium tracking-[0.18em] text-gold uppercase transition-colors hover:text-gold-light"
+                      className="group inline-flex items-center gap-2 text-[0.6875rem] font-medium tracking-[0.16em] text-gold uppercase transition-colors hover:text-gold-light"
                     >
                       Read the reply
                       <ArrowUpRight
@@ -177,7 +163,7 @@ export function SpeechPreview() {
                       href={reply.originalSourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[0.6875rem] tracking-[0.14em] text-ivory/65 uppercase underline underline-offset-4 transition-colors hover:text-gold"
+                      className="inline-flex items-center gap-1.5 text-[0.6875rem] tracking-[0.12em] text-ivory/70 uppercase underline underline-offset-4 transition-colors hover:text-gold"
                     >
                       Official proceedings (PDF)
                       <ArrowUpRight aria-hidden className="size-3" strokeWidth={1.75} />
@@ -192,10 +178,10 @@ export function SpeechPreview() {
 
         <AnimatedSection
           delay={0.1}
-          className="mt-6 flex flex-col gap-3 border border-gold/10 bg-deep-green/40 px-5 py-4 sm:flex-row sm:items-center"
+          className="mt-9 flex flex-col gap-3 border-t border-gold/15 pt-6 sm:flex-row sm:items-start"
         >
-          <Info aria-hidden className="size-4 shrink-0 text-gold/70" strokeWidth={1.5} />
-          <p className="text-xs leading-relaxed text-ivory/60">
+          <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-gold/80" strokeWidth={1.5} />
+          <p className="text-xs leading-relaxed text-ivory/65">
             Audio recordings are not currently included in this archive. The quotations above are
             text excerpts from the official records; no audio, video, or transcript text has been
             invented or synthesised.

@@ -39,10 +39,10 @@ export function FinalTribute() {
 
       <Container size="content" className="relative z-10 text-center">
         <AnimatedSection>
-          <p className="flex items-center justify-center gap-2 text-[0.625rem] font-medium tracking-[0.16em] text-gold uppercase sm:gap-3 sm:text-kicker sm:tracking-[0.28em]">
-            <span aria-hidden className="hidden h-px w-8 bg-gold/60 sm:block" />
+          <p className="flex items-center justify-center gap-2 text-kicker font-medium text-gold uppercase sm:gap-3">
+            <span aria-hidden className="hidden h-px w-6 bg-gold/60 sm:block" />
             In Memoriam · 11 September 1948
-            <span aria-hidden className="hidden h-px w-8 bg-gold/60 sm:block" />
+            <span aria-hidden className="hidden h-px w-6 bg-gold/60 sm:block" />
           </p>
 
           <h2
@@ -52,11 +52,7 @@ export function FinalTribute() {
             <RevealText text="A legacy that lives on." />
           </h2>
 
-          <div aria-hidden className="mx-auto mt-8 flex items-center justify-center gap-3">
-            <span className="h-px w-14 bg-gold/50" />
-            <span className="size-1.5 rotate-45 bg-gold" />
-            <span className="h-px w-14 bg-gold/50" />
-          </div>
+          <div aria-hidden className="mx-auto mt-8 h-px w-20 bg-gold/45" />
 
           <p className="mx-auto mt-7 max-w-2xl text-base leading-[1.85] text-ivory/80 md:text-[1.0625rem]">
             Muhammad Ali Jinnah died in Karachi on 11 September 1948, a little more than a year
@@ -65,9 +61,7 @@ export function FinalTribute() {
             continue to be debated, tested, and pursued.
           </p>
 
-          <p className="mt-6 font-display text-xl text-gold/90 italic md:text-2xl">
-            {SITE_TAGLINE}
-          </p>
+          <p className="mt-6 font-display text-xl text-gold italic md:text-2xl">{SITE_TAGLINE}</p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <ButtonLink href="/legacy" size="lg" className="w-full sm:w-auto">
@@ -88,7 +82,7 @@ export function FinalTribute() {
       <div className="relative z-10 mt-16 border-t border-ivory/10 pt-4">
         <Container
           size="wide"
-          className="flex flex-col items-center justify-between gap-2 text-[0.6875rem] leading-relaxed tracking-[0.04em] text-ivory/60 sm:flex-row"
+          className="flex flex-col items-center justify-between gap-2 text-[0.6875rem] leading-relaxed tracking-[0.04em] text-ivory/70 sm:flex-row"
         >
           <span>
             {ANNIVERSARY_SHORT} · An independent educational tribute to Muhammad Ali Jinnah.

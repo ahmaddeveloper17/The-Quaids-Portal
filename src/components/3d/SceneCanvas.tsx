@@ -1,10 +1,12 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 
 import { SCENE_CONFIG, type SceneTier } from "@/lib/performance";
 import { cn } from "@/lib/utils";
+
+type Invalidator = () => void;
 
 type SceneCanvasProps = {
   children: ReactNode;
@@ -17,31 +19,40 @@ type SceneCanvasProps = {
     far?: number;
   };
   dpr?: [number, number];
+  renderMode?: "continuous" | "demand";
+  invalidateRef?: RefObject<Invalidator | null>;
 };
 
 function AdaptiveDpr({ enabled }: { enabled: boolean }) {
-  const sampler = useRef({ elapsed: 0, frames: 0, applied: false });
+  const sampler = useRef({ start: 0, frames: 0, done: false });
 
-  useFrame((state, delta) => {
+  useFrame((state) => {
     const sample = sampler.current;
 
-    if (!enabled || sample.applied) {
+    if (!enabled || sample.done) {
       return;
     }
 
-    sample.elapsed += delta;
+    const now = performance.now();
+
+    if (sample.start === 0) {
+      sample.start = now;
+      return;
+    }
+
     sample.frames += 1;
+    const elapsed = (now - sample.start) / 1000;
 
-    if (sample.elapsed < 2) {
+    if (elapsed < 2.5) {
       return;
     }
 
-    const fps = sample.frames / sample.elapsed;
-    sample.elapsed = 0;
+    const fps = sample.frames / elapsed;
+    sample.start = now;
     sample.frames = 0;
 
     if (fps < 42) {
-      sample.applied = true;
+      sample.done = true;
       const currentDpr = state.viewport.dpr;
       const nextDpr = Math.max(0.75, Math.round(currentDpr * 0.72 * 100) / 100);
 
@@ -54,7 +65,33 @@ function AdaptiveDpr({ enabled }: { enabled: boolean }) {
   return null;
 }
 
-export function SceneCanvas({ children, className, quality, camera, dpr }: SceneCanvasProps) {
+function InvalidateBridge({ targetRef }: { targetRef?: RefObject<Invalidator | null> }) {
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    if (!targetRef) {
+      return;
+    }
+
+    targetRef.current = invalidate;
+
+    return () => {
+      targetRef.current = null;
+    };
+  }, [invalidate, targetRef]);
+
+  return null;
+}
+
+export function SceneCanvas({
+  children,
+  className,
+  quality,
+  camera,
+  dpr,
+  renderMode = "continuous",
+  invalidateRef,
+}: SceneCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
   const [pageVisible, setPageVisible] = useState(true);
@@ -91,6 +128,7 @@ export function SceneCanvas({ children, className, quality, camera, dpr }: Scene
   }, []);
 
   const active = inView && pageVisible;
+  const frameloop = active ? (renderMode === "demand" ? "demand" : "always") : "never";
 
   return (
     <div
@@ -101,7 +139,7 @@ export function SceneCanvas({ children, className, quality, camera, dpr }: Scene
     >
       <Canvas
         dpr={dpr ?? config.dpr}
-        frameloop={active ? "always" : "never"}
+        frameloop={frameloop}
         resize={{ scroll: false }}
         camera={camera ?? { position: [0, 0, 6], fov: 40, near: 0.1, far: 80 }}
         gl={{
@@ -116,7 +154,8 @@ export function SceneCanvas({ children, className, quality, camera, dpr }: Scene
           gl.setClearColor(0x000000, 0);
         }}
       >
-        <AdaptiveDpr enabled={quality !== "low"} />
+        <InvalidateBridge targetRef={invalidateRef} />
+        <AdaptiveDpr enabled={quality !== "low" && renderMode === "continuous"} />
         {children}
       </Canvas>
     </div>

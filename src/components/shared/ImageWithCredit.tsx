@@ -26,10 +26,10 @@ export function ImageWithCredit({
     <figure className={cn("group", containerClassName)}>
       <Image alt={alt} className={cn("w-full", className)} {...imageProps} />
       {hasCaption ? (
-        <figcaption className="mt-3 flex flex-col gap-1 text-[0.6875rem] leading-relaxed text-current sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          {caption ? <span>{caption}</span> : <span />}
+        <figcaption className="mt-3 flex flex-col gap-1 text-[0.6875rem] leading-relaxed text-current sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-5 sm:gap-y-1">
+          {caption ? <span className="min-w-0 sm:flex-1">{caption}</span> : null}
           {credit ? (
-            <span className="shrink-0 tracking-[0.12em] uppercase">
+            <span className="min-w-0 tracking-[0.1em] break-words uppercase sm:max-w-[62%] sm:text-right">
               {creditUrl ? (
                 <a
                   href={creditUrl}

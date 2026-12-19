@@ -11,41 +11,36 @@ import { cn } from "@/lib/utils";
 
 const CARD_SURFACES = [
   {
-    card: "border-gold/25 bg-deep-green text-ivory",
+    card: "bg-deep-green text-ivory",
     quote: "text-ivory",
-    muted: "text-ivory/65",
-    category: "text-gold-light",
+    muted: "text-ivory/70",
+    category: "text-gold",
     sourceTone: "dark" as const,
-    mark: "text-gold/20",
   },
   {
-    card: "border-charcoal/10 bg-white/55 text-charcoal",
+    card: "border border-charcoal/10 bg-white/55 text-charcoal",
     quote: "text-charcoal",
     muted: "text-charcoal/65",
     category: "text-pakistan-green",
     sourceTone: "light" as const,
-    mark: "text-pakistan-green/15",
   },
   {
-    card: "border-charcoal/10 bg-white/55 text-charcoal",
+    card: "border border-charcoal/10 bg-white/55 text-charcoal",
     quote: "text-charcoal",
     muted: "text-charcoal/65",
     category: "text-pakistan-green",
     sourceTone: "light" as const,
-    mark: "text-pakistan-green/15",
   },
   {
-    card: "border-gold/20 bg-pakistan-green text-ivory",
+    card: "bg-pakistan-green text-ivory",
     quote: "text-ivory",
-    muted: "text-ivory/65",
+    muted: "text-ivory/70",
     category: "text-gold-light",
     sourceTone: "dark" as const,
-    mark: "text-gold/20",
   },
 ] as const;
 
 const CARD_SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"] as const;
-const FOLIOS = ["I", "II", "III", "IV"] as const;
 
 export function VisionWall() {
   return (
@@ -54,15 +49,10 @@ export function VisionWall() {
       aria-labelledby="vision-wall-title"
       className="section-light relative isolate scroll-mt-24 overflow-hidden bg-ivory py-[var(--section-y)] text-charcoal"
     >
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_10%,_rgba(1,65,28,0.07),_transparent_48%),radial-gradient(ellipse_at_90%_90%,_rgba(198,161,91,0.14),_transparent_48%)]"
-      />
-
       <Container size="wide">
         <AnimatedSection className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <SectionKicker theme="onLight">V · Vision &amp; Principles</SectionKicker>
+            <SectionKicker theme="onLight">Vision &amp; Principles</SectionKicker>
             <h2 id="vision-wall-title" className="mt-5 font-display text-h2 text-charcoal">
               <RevealText text="A vision for a modern nation." />
             </h2>
@@ -73,7 +63,7 @@ export function VisionWall() {
           </div>
           <Link
             href="/vision"
-            className="group inline-flex shrink-0 items-center gap-3 self-start text-xs font-medium tracking-[0.18em] text-pakistan-green uppercase transition-colors hover:text-gold-muted lg:self-auto lg:pb-1"
+            className="group inline-flex shrink-0 items-center gap-3 self-start text-xs font-medium tracking-[0.16em] text-pakistan-green uppercase transition-colors hover:text-gold-muted lg:self-auto lg:pb-1"
           >
             Explore the vision
             <ArrowRight
@@ -88,35 +78,19 @@ export function VisionWall() {
           {QUOTATIONS.map((quote, index) => {
             const surface = CARD_SURFACES[index] ?? CARD_SURFACES[1];
             const span = CARD_SPANS[index] ?? "lg:col-span-6";
-            const folio = FOLIOS[index] ?? String(index + 1);
 
             return (
               <AnimatedSection key={quote.id} delay={index * 0.07} className={cn("h-full", span)}>
-                <figure
-                  className={cn(
-                    "relative flex h-full flex-col overflow-hidden border p-7 shadow-soft md:p-9",
-                    surface.card,
-                  )}
-                >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "pointer-events-none absolute top-5 right-6 font-display text-5xl leading-none select-none md:text-6xl",
-                      surface.mark,
-                    )}
-                  >
-                    {folio}
-                  </span>
-
-                  <figcaption className="relative flex items-center gap-3 pr-14 text-[0.625rem] font-medium tracking-[0.24em] uppercase">
+                <figure className={cn("relative flex h-full flex-col p-7 md:p-10", surface.card)}>
+                  <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-kicker font-medium uppercase">
                     <span className={surface.category}>{quote.category}</span>
-                    <span aria-hidden className="h-px w-6 bg-current opacity-25" />
-                    <span className={cn(surface.muted)}>
+                    <span aria-hidden className="h-px w-5 bg-current opacity-30" />
+                    <span className={cn("tracking-[0.16em]", surface.muted)}>
                       Principle {String(index + 1).padStart(2, "0")}
                     </span>
                   </figcaption>
 
-                  <blockquote className="relative mt-6 flex-1">
+                  <blockquote className="mt-6 flex-1">
                     <p
                       className={cn(
                         "font-display leading-[1.45] italic",
@@ -128,12 +102,12 @@ export function VisionWall() {
                     </p>
                   </blockquote>
 
-                  <div className="relative mt-8 border-t border-current/10 pt-5">
+                  <div className="mt-8 border-t border-current/10 pt-5">
                     <div className="flex items-start gap-3">
                       <span
                         aria-hidden
                         className={cn(
-                          "mt-2 h-px w-8 shrink-0",
+                          "mt-2 h-px w-7 shrink-0",
                           surface.sourceTone === "dark" ? "bg-gold/70" : "bg-pakistan-green/50",
                         )}
                       />
@@ -158,9 +132,9 @@ export function VisionWall() {
 
         <AnimatedSection
           delay={0.1}
-          className="mt-8 flex flex-col gap-3 border-t border-charcoal/10 pt-6 sm:flex-row sm:items-center sm:justify-between"
+          className="mt-10 flex flex-col gap-3 border-t border-charcoal/10 pt-6 sm:flex-row sm:items-center sm:justify-between"
         >
-          <p className="max-w-2xl text-xs leading-relaxed text-charcoal/60">
+          <p className="max-w-2xl text-xs leading-relaxed text-charcoal/65">
             All four quotations are taken verbatim from the official transcript of the Presidential
             Address to the First Constituent Assembly of Pakistan, 11 August 1947, published by the
             National Assembly of Pakistan.
@@ -169,7 +143,7 @@ export function VisionWall() {
             href={QUOTATIONS[0]?.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 text-[0.6875rem] font-medium tracking-[0.16em] text-pakistan-green uppercase underline underline-offset-4 transition-colors hover:text-gold-muted"
+            className="shrink-0 text-[0.6875rem] font-medium tracking-[0.14em] text-pakistan-green uppercase underline underline-offset-4 transition-colors hover:text-gold-muted"
           >
             Read the transcript
           </a>

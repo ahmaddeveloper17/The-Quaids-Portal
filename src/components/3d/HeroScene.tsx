@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { MathUtils, type Mesh, type PointLight } from "three";
 
 import { SCENE_CONFIG, type SceneTier } from "@/lib/performance";
@@ -14,28 +14,15 @@ type HeroSceneProps = {
   quality: SceneTier;
 };
 
+const PARTICLE_AREA: [number, number, number] = [12, 8, 5];
+const PARTICLE_CENTER: [number, number, number] = [0.6, 0.3, -1.5];
+
 function HeroCamera({ parallax }: { parallax: boolean }) {
-  const scrollFactor = useRef(0);
-
-  useEffect(() => {
-    const update = () => {
-      scrollFactor.current = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
   useFrame((state, delta) => {
     const { camera, pointer } = state;
+    const scrollFactor = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
     const targetX = parallax ? pointer.x * 0.3 : 0;
-    const targetY = (parallax ? pointer.y * 0.18 : 0) + scrollFactor.current * 0.3;
+    const targetY = (parallax ? pointer.y * 0.18 : 0) + scrollFactor * 0.3;
 
     camera.position.x = MathUtils.damp(camera.position.x, targetX, 2.2, delta);
     camera.position.y = MathUtils.damp(camera.position.y, targetY, 2.2, delta);
@@ -121,8 +108,8 @@ export function HeroScene({ quality }: HeroSceneProps) {
       ) : null}
       <FloatingParticles
         count={config.heroParticles}
-        area={[12, 8, 5]}
-        center={[0.6, 0.3, -1.5]}
+        area={PARTICLE_AREA}
+        center={PARTICLE_CENTER}
         size={0.045}
         opacity={0.55}
       />

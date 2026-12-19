@@ -11,9 +11,16 @@ import { cn, formatIndex } from "@/lib/utils";
 type MobileMenuProps = {
   open: boolean;
   onClose: () => void;
+  activeHref?: string | null;
+  activeCurrent?: "page" | "location";
 };
 
-export function MobileMenu({ open, onClose }: MobileMenuProps) {
+export function MobileMenu({
+  open,
+  onClose,
+  activeHref = null,
+  activeCurrent = "page",
+}: MobileMenuProps) {
   const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -81,11 +88,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
 
   return (
     <div className="fixed inset-0 z-[var(--z-overlay)] xl:hidden">
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-deep-green/70 backdrop-blur-sm"
-        onClick={onClose}
-      />
+      <div aria-hidden className="absolute inset-0 bg-deep-green/80" onClick={onClose} />
 
       <div
         ref={panelRef}
@@ -115,23 +118,36 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         >
           <ol className="divide-y divide-gold/10">
             {NAV_LINKS.map((link, index) => {
-              const isActive = pathname === link.href;
+              const isActive = activeHref
+                ? link.href === activeHref
+                : pathname === link.href || pathname.startsWith(`${link.href}/`);
 
               return (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     onClick={onClose}
-                    aria-current={isActive ? "page" : undefined}
+                    aria-current={isActive ? activeCurrent : undefined}
                     className={cn(
-                      "group flex items-baseline justify-between gap-4 py-4 font-display text-2xl transition-colors",
-                      isActive ? "text-gold" : "text-ivory hover:text-gold",
+                      "group -mx-3 flex items-baseline justify-between gap-4 rounded-editorial px-3 py-4 font-display text-2xl transition-colors duration-300",
+                      isActive
+                        ? "bg-gold/10 text-gold"
+                        : "text-ivory hover:bg-ivory/[0.04] hover:text-gold-light",
                     )}
                   >
                     <span>{link.label}</span>
-                    <span className="flex items-center gap-3 font-body text-[0.625rem] tracking-[0.22em] text-ivory/40 uppercase transition-colors group-hover:text-gold/70">
+                    <span
+                      className={cn(
+                        "flex items-center gap-3 font-body text-[0.625rem] tracking-[0.22em] uppercase transition-all duration-300 group-hover:gap-4",
+                        isActive ? "text-gold/80" : "text-ivory/60 group-hover:text-gold/80",
+                      )}
+                    >
                       {formatIndex(index + 1)}
-                      <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={1.5} />
+                      <ArrowUpRight
+                        aria-hidden
+                        className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        strokeWidth={1.5}
+                      />
                     </span>
                   </Link>
                 </li>

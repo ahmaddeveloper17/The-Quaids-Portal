@@ -16,6 +16,7 @@ type RevealTextProps = {
   delay?: number;
   stagger?: number;
   start?: string;
+  animate?: boolean;
 };
 
 export function RevealText({
@@ -24,13 +25,14 @@ export function RevealText({
   delay = 0,
   stagger = 0.035,
   start = "top 88%",
+  animate = true,
 }: RevealTextProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const reducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
-      if (reducedMotion || !ref.current) {
+      if (!animate || reducedMotion || !ref.current) {
         return;
       }
 
@@ -56,7 +58,7 @@ export function RevealText({
     },
     {
       scope: ref,
-      dependencies: [reducedMotion, text, delay, stagger, start],
+      dependencies: [animate, reducedMotion, text, delay, stagger, start],
       revertOnUpdate: true,
     },
   );

@@ -7,7 +7,7 @@ export const IMAGE_CREDITS = {
     institution: "Wikimedia Commons (public domain)",
     license: "Public domain",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Jinnah1945a.jpg",
-    modifications: "Converted to WebP.",
+    modifications: "Converted to WebP; resized, gently contrast-balanced, and sharpened for web.",
   },
   jinnahSeated: {
     sourceTitle: "Quaid-e-Azam Jinnah (album portrait)",

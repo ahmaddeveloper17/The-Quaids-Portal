@@ -24,7 +24,7 @@ export function SourceLinks({
     <p
       className={cn(
         "text-[0.6875rem] leading-relaxed tracking-[0.02em]",
-        tone === "dark" ? "text-ivory/60" : "text-charcoal/65",
+        tone === "dark" ? "text-ivory/65" : "text-charcoal/70",
         className,
       )}
     >

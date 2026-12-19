@@ -20,8 +20,9 @@ An immersive digital historical experience commemorating the life, leadership, a
 The homepage is a full cinematic experience composed of eight sections: hero, introduction, five-chapter journey, timeline preview, speeches preview, vision wall, museum preview, and final tribute. Each section is sourced from the verified content registry described below.
 
 - **3D:** React Three Fiber scenes render a waving procedural flag, orbiting gold rings, drifting particles, and a receding sequence of pointed arches. Canvases load client-side only, pause when off-screen or hidden, and obey device budget caps.
-- **Motion:** GSAP + ScrollTrigger drive word-mask text reveals, section fades, parallax imagery, and the scroll-linked journey camera. Lenis provides smooth scrolling and is synchronized with ScrollTrigger.
-- **Accessibility and fallbacks:** `prefers-reduced-motion` replaces the WebGL hero with a static backdrop, disables canvases and scroll-linked reveals, and keeps all content readable. Mobile and touch devices skip the journey canvas and use 2D chapter layouts. Image credits, source links, timeline tabs (click, arrow keys, Home/End), and related-milestone controls are keyboard accessible.
+- **Motion:** GSAP + ScrollTrigger drive the loader-gated hero entrance (masked heading, italic gold accent, arched portrait reveal), word-mask text reveals, section fades, parallax imagery, and the scroll-linked journey camera. The hero's static rings, particles, and portrait respond to a fine-pointer depth parallax and scrub independently as the page scrolls away, with a circular Pakistan flag band filling the outermost ring behind the portrait. Lenis provides smooth scrolling and is synchronized with ScrollTrigger.
+- **Landing loader:** the original painted loader artwork sits at the centre of rotating orbital rings and a progress ring tied to load progress, with a matching circular Pakistan flag band filling the outermost ring behind it. It holds for a minimum 1.5-second fill, then closes with a circular iris transition into the hero.
+- **Accessibility and fallbacks:** `prefers-reduced-motion` replaces the WebGL hero with a static backdrop, disables canvases and scroll-linked reveals, and keeps all content readable. Mobile and touch devices skip the journey canvas and use 2D chapter layouts. Navigation exposes the active homepage section with `aria-current="location"`, and image credits, source links, the hero scroll cue, timeline tabs (click, arrow keys, Home/End), and related-milestone controls are keyboard accessible.
 - **Content:** the homepage publishes verified excerpts, quotations, timeline milestones, speeches, and museum previews from the content registry. Content routes still display a clearly labelled curatorial note until their full verified material is published in later phases.
 
 Phases 4–6 deliver full historical content, the digital museum, interactive map, and editorial features.
@@ -151,6 +152,23 @@ Tokens live in `src/styles/tokens.css` and are mapped into Tailwind v4 utilities
 - **Motion:** shared durations, easing curves, and a global `prefers-reduced-motion` fallback.
 - **Layout:** responsive gutters, section spacing, container widths, breakpoints (adding `wide:` at 1440px), radii, shadows, and z-index layers.
 
+## Performance Notes
+
+The production build was profiled with Playwright Chromium against `next start` on 2026-12-19. Headless Chromium used SwiftShader software rendering, and mobile runs used Pixel 7 emulation with 4× CPU throttling. Treat frame rates as relative regression signals, not real-device GPU benchmarks.
+
+| Scenario                   |     LCP |     FCP |    CLS | Initial transfer | Requests | Hero RAF sample* |
+| -------------------------- | ------: | ------: | -----: | ---------------: | -------: | ---------------: |
+| Desktop baseline           | 1288 ms |  700 ms |      0 |          1,142KB |       42 |          14.5fps |
+| Desktop before hero update |  884 ms |  884 ms | 0.0121 |            756KB |       32 |          30.2fps |
+| Desktop final              |  732 ms |  732 ms | 0.0134 |            756KB |       33 |          20.8fps |
+| Mobile 4× baseline         | 2176 ms | 1420 ms |      0 |          1,560KB |       28 |          42.9fps |
+| Mobile 4× before hero      | 2932 ms | 1880 ms | 0.0001 |            646KB |       24 |          60.1fps |
+| Mobile 4× final            | 2656 ms | 1392 ms | 0.0001 |            639KB |       25 |          54.7fps |
+
+\* The hero sample is a 3-second `requestAnimationFrame` window starting about 2.5 seconds after load, so it overlaps the tail of the loader-gated entrance rather than pure steady state. Static backdrop ring and particle animations pause while the desktop WebGL hero is active and whenever the hero leaves the viewport, avoiding duplicate animation work.
+
+Final values are representative single runs; repeated runs varied by roughly 40–300ms LCP and 3–10fps. The final INP simulation measured 216ms on desktop (6ms processing, 211ms presentation) and 144ms on mobile. Desktop remains slightly above the 200ms target under SwiftShader; validate on real hardware with Lighthouse and WebPageTest. Mobile LCP also remains above 2.5 seconds at 4× CPU throttling because the loader holds the stage until critical assets settle, while desktop LCP is below 1 second.
+
 ## Historical Accuracy Policy
 
 This project treats historical accuracy as a mandatory requirement.
@@ -166,9 +184,12 @@ This project treats historical accuracy as a mandatory requirement.
 The homepage uses authentic public-domain and openly licensed historical images stored under `public/images/`:
 
 - `portraits/` — Jinnah portrait photographs (hero and introduction).
+- `optimized/` — responsive AVIF/WebP derivatives of the hero and introduction portraits, including a subtly contrast-adjusted 1945 hero portrait. The hero reuses this verified portrait; original credits and licence records are unchanged.
 - `historical/` — Karachi in 1897, Jinnah in 1910, the 1940 Lahore Muslim League leaders, Mountbatten and Jinnah in 1947, and Jinnah's signature.
 - `locations/` — Mazar-e-Quaid at night by Besal1966, licensed CC BY-SA 4.0 (resized and converted to WebP; adaptation shared under the same licence).
 - `museum/` — preview artifact images.
+
+`public/loader.{avif,webp,png}` holds the painted landing-loader portrait, served unchanged as the loader’s central artwork. It is decorative and separate from the verified historical images above.
 
 Every image carries attribution in `src/content/image-credits.ts` and in the interface, with links to the source record and licence where required. No AI-generated imagery is presented as archival material, and no audio is bundled or simulated.
 
@@ -183,9 +204,9 @@ npm run lint
 npm run test:e2e
 ```
 
-Playwright runs desktop (1440×900) and mobile (Pixel 7) Chromium projects against the Next.js dev server automatically. The suite covers all routes, mobile navigation, homepage sections, image alt text and external-link hardening, timeline tab interactions (click, keyboard, related links), horizontal overflow, WebGL canvas device budgets, and the reduced-motion static fallback.
+Playwright runs desktop (1440×900) and mobile (Pixel 7) Chromium projects against the Next.js dev server automatically. The suite covers all routes, mobile navigation, homepage sections, image alt text and external-link hardening, timeline tab interactions (click, keyboard, related links), hero scroll-cue and active-section navigation, horizontal overflow, WebGL canvas device budgets and paused hero backdrop animation, and the reduced-motion static fallback.
 
-Current coverage: 30 Vitest unit/component tests and 42 Playwright end-to-end tests.
+Current coverage: 30 Vitest unit/component tests and 44 Playwright end-to-end tests.
 
 ## Deployment
 

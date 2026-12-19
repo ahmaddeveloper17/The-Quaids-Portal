@@ -123,6 +123,44 @@ test.describe("timeline preview", () => {
   });
 });
 
+test.describe("hero interactions", () => {
+  test("scroll cue reaches the introduction and navigation tracks the active section", async ({
+    page,
+  }) => {
+    const isMobile = test.info().project.name.includes("mobile");
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Jinnah");
+
+    const cue = page.locator("[data-hero-scroll-cue]");
+    await cue.scrollIntoViewIfNeeded();
+    await cue.click();
+
+    await expect
+      .poll(() =>
+        page.locator("#introduction").evaluate((el) => Math.round(el.getBoundingClientRect().top)),
+      )
+      .toBeLessThan(160);
+
+    await page.locator("#vision-wall").scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        page.locator("#vision-wall").evaluate((el) => Math.round(el.getBoundingClientRect().top)),
+      )
+      .toBeLessThan(160);
+
+    if (isMobile) {
+      await page.getByRole("button", { name: "Open navigation menu" }).click();
+      const dialog = page.getByRole("dialog", { name: "Site navigation" });
+      await expect(dialog.locator('a[href="/vision"]')).toHaveAttribute("aria-current", "location");
+    } else {
+      await expect(page.locator('header nav a[href="/vision"]')).toHaveAttribute(
+        "aria-current",
+        "location",
+      );
+    }
+  });
+});
+
 test.describe("rendering budgets", () => {
   test("mounts WebGL canvases only within the device budget", async ({ page }) => {
     const isMobile = test.info().project.name.includes("mobile");
@@ -134,6 +172,11 @@ test.describe("rendering budgets", () => {
     await expect(heroMedia).toHaveAttribute("data-hero-media", isMobile ? "static" : "webgl", {
       timeout: 20_000,
     });
+
+    const cssRing = heroMedia.locator(".hero-ring-spin");
+    await expect
+      .poll(() => cssRing.evaluate((element) => getComputedStyle(element).animationPlayState))
+      .toBe(isMobile ? "running" : "paused");
 
     if (isMobile) {
       await expect(heroMedia.locator('[data-hero-backdrop="static"]')).toBeVisible();

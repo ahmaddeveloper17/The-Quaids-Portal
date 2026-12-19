@@ -25,10 +25,13 @@ function createSeededRandom(seed: number) {
   };
 }
 
+const DEFAULT_AREA: [number, number, number] = [12, 7, 6];
+const DEFAULT_CENTER: [number, number, number] = [0, 0.4, -1.5];
+
 export function FloatingParticles({
   count,
-  area = [12, 7, 6],
-  center = [0, 0.4, -1.5],
+  area = DEFAULT_AREA,
+  center = DEFAULT_CENTER,
   size = 0.05,
   opacity = 0.55,
   speed = 0.014,

@@ -6,10 +6,22 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import { MobileMenu } from "@/components/layout/MobileMenu";
-import { ANNIVERSARY_SHORT, NAV_LINKS } from "@/lib/constants";
+import { ANNIVERSARY_SHORT, NAV_LINKS, type NavLink } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 const DESKTOP_LINKS = NAV_LINKS.filter((link) => link.href !== "/sources");
+const DESKTOP_LINKS_LEFT = DESKTOP_LINKS.slice(0, 4);
+const DESKTOP_LINKS_RIGHT = DESKTOP_LINKS.slice(4);
+
+const HOME_SECTION_LINKS = [
+  { id: "introduction", href: "/biography" },
+  { id: "journey", href: "/pakistan-movement" },
+  { id: "timeline-preview", href: "/timeline" },
+  { id: "speeches-preview", href: "/speeches" },
+  { id: "vision-wall", href: "/vision" },
+  { id: "museum-preview", href: "/museum" },
+  { id: "final-tribute", href: "/legacy" },
+] as const;
 
 function isRouteActive(pathname: string, href: string): boolean {
   if (href === "/") {
@@ -19,9 +31,52 @@ function isRouteActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function BrandMark() {
+  return (
+    <span className="flex flex-col items-center">
+      <span className="font-display text-[1.05rem] leading-none font-semibold tracking-[0.2em] text-ivory uppercase transition-colors duration-300 group-hover/brand:text-gold-light sm:text-[1.1rem]">
+        The Legacy
+      </span>
+      <span className="mt-1.5 flex items-center gap-1.5 text-[0.5rem] leading-none font-medium tracking-[0.28em] text-gold/80 uppercase">
+        <span aria-hidden className="h-px w-3 bg-gradient-to-r from-transparent to-gold/60" />
+        {ANNIVERSARY_SHORT}
+        <span aria-hidden className="h-px w-3 bg-gradient-to-l from-transparent to-gold/60" />
+      </span>
+    </span>
+  );
+}
+
+function PillLink({
+  link,
+  active,
+  current,
+}: {
+  link: NavLink;
+  active: boolean;
+  current: "page" | "location";
+}) {
+  return (
+    <li>
+      <Link
+        href={link.href}
+        aria-current={active ? current : undefined}
+        className={cn(
+          "relative flex items-center rounded-full px-2.5 py-2 text-[0.6875rem] font-medium tracking-[0.12em] whitespace-nowrap uppercase transition-colors duration-300 after:absolute after:inset-x-2.5 after:bottom-1 after:h-px after:origin-center after:bg-gold/80 after:transition-transform after:duration-300 focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:outline-none",
+          active
+            ? "bg-gold/10 text-gold-light after:scale-x-100"
+            : "text-ivory/65 after:scale-x-0 hover:bg-gold/10 hover:text-gold-light hover:after:scale-x-100",
+        )}
+      >
+        {link.shortLabel}
+      </Link>
+    </li>
+  );
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const [menuPathname, setMenuPathname] = useState<string | null>(null);
 
   const closeMenu = useCallback(() => setMenuPathname(null), []);
@@ -29,81 +84,145 @@ export function Navbar() {
   const menuOpen = menuPathname === pathname;
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
+    let frame = 0;
+    let lastState = false;
+    let lastSection: string | null = null;
+
+    const update = () => {
+      frame = 0;
+      const nextState = window.scrollY > 24;
+
+      if (nextState !== lastState) {
+        lastState = nextState;
+        setScrolled(nextState);
+      }
+
+      let nextSection: string | null = null;
+
+      if (pathname === "/") {
+        const marker = window.innerHeight * 0.38;
+
+        for (const section of HOME_SECTION_LINKS) {
+          const element = document.getElementById(section.id);
+
+          if (element && element.getBoundingClientRect().top <= marker) {
+            nextSection = section.href;
+          }
+        }
+      }
+
+      if (nextSection !== lastSection) {
+        lastSection = nextSection;
+        setActiveSection(nextSection);
+      }
+    };
+
+    const handleScroll = () => {
+      if (!frame) {
+        frame = window.requestAnimationFrame(update);
+      }
+    };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    window.addEventListener("resize", handleScroll, { passive: true });
+    update();
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+      }
+    };
+  }, [pathname]);
 
-  const hasBackground = scrolled || menuOpen;
+  const routeHref = NAV_LINKS.find((link) => isRouteActive(pathname, link.href))?.href ?? null;
+  const activeHref = pathname === "/" ? activeSection : routeHref;
+  const current = pathname === "/" ? "location" : "page";
+
+  const surfaceClass = scrolled
+    ? "border-gold/35 bg-deep-green/90 shadow-[0_20px_55px_rgba(0,0,0,0.5)]"
+    : "border-gold/25 bg-deep-green/70 shadow-[0_16px_45px_rgba(0,0,0,0.32)]";
 
   return (
     <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-[var(--z-header)] border-b transition-colors duration-[var(--duration-base)] ease-editorial",
-          hasBackground ? "border-gold/15 bg-deep-green/95" : "border-transparent bg-transparent",
-        )}
-      >
-        <div className="mx-auto flex h-[var(--header-height)] w-full max-w-wide items-center justify-between gap-6 px-[var(--gutter)]">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[var(--z-header)] px-[var(--gutter)] pt-4 sm:pt-5">
+        <div
+          className={cn(
+            "pointer-events-auto mx-auto grid w-full max-w-[27rem] grid-cols-[1fr_auto_1fr] items-center rounded-full border px-3 py-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ease-editorial xl:hidden",
+            surfaceClass,
+          )}
+        >
+          <span aria-hidden />
           <Link
             href="/"
             aria-label="THE LEGACY — Home"
-            className="group flex shrink-0 items-baseline gap-3"
+            className="group/brand flex items-center justify-center rounded-full px-3 py-1 focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:outline-none"
           >
-            <span className="font-display text-xl font-semibold tracking-[0.14em] text-ivory uppercase transition-colors group-hover:text-gold md:text-2xl">
-              The Legacy
-            </span>
-            <span aria-hidden className="hidden h-4 w-px bg-gold/40 sm:block" />
-            <span className="hidden text-[0.625rem] font-medium tracking-[0.24em] text-gold/80 uppercase sm:block">
-              {ANNIVERSARY_SHORT}
-            </span>
+            <BrandMark />
           </Link>
+          <button
+            type="button"
+            onClick={openMenu}
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="flex size-11 items-center justify-center justify-self-end rounded-full border border-gold/20 bg-ivory/5 text-ivory transition-colors duration-300 hover:border-gold/50 hover:bg-gold/10 hover:text-gold focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:outline-none"
+          >
+            <Menu aria-hidden className="size-5" strokeWidth={1.5} />
+          </button>
+        </div>
 
-          <nav aria-label="Primary" className="hidden xl:block">
-            <ul className="flex items-center gap-6 wide:gap-7">
-              {DESKTOP_LINKS.map((link) => {
-                const active = isRouteActive(pathname, link.href);
+        <div className="hidden justify-center xl:flex">
+          <nav
+            aria-label="Primary"
+            tabIndex={0}
+            className={cn(
+              "nav-pill group pointer-events-auto relative inline-flex items-center justify-center overflow-hidden rounded-full border text-ivory backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ease-editorial hover:border-gold/45 hover:bg-deep-green/90 focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green focus-visible:outline-none",
+              surfaceClass,
+            )}
+          >
+            <div className="grid w-[60rem] shrink-0 grid-cols-[1fr_auto_1fr] items-center px-2 py-1.5">
+              <ul className="nav-pill-side nav-pill-side-left flex items-center justify-end gap-0.5 pr-2">
+                {DESKTOP_LINKS_LEFT.map((link) => (
+                  <PillLink
+                    key={link.href}
+                    link={link}
+                    active={activeHref === link.href}
+                    current={current}
+                  />
+                ))}
+              </ul>
 
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "relative py-1 text-[0.6875rem] font-medium tracking-[0.18em] uppercase transition-colors duration-[var(--duration-fast)]",
-                        active ? "text-gold" : "text-ivory/70 hover:text-ivory",
-                      )}
-                    >
-                      {link.shortLabel}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+              <Link
+                href="/"
+                aria-label="THE LEGACY — Home"
+                className="group/brand mx-1 flex shrink-0 items-center justify-center rounded-full px-4 py-1.5 focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:outline-none"
+              >
+                <BrandMark />
+              </Link>
+
+              <ul className="nav-pill-side nav-pill-side-right flex items-center justify-start gap-0.5 pl-2">
+                {DESKTOP_LINKS_RIGHT.map((link) => (
+                  <PillLink
+                    key={link.href}
+                    link={link}
+                    active={activeHref === link.href}
+                    current={current}
+                  />
+                ))}
+              </ul>
+            </div>
           </nav>
-
-          <div className="flex items-center gap-3 xl:hidden">
-            <span className="hidden text-[0.625rem] tracking-[0.22em] text-gold/80 uppercase md:inline">
-              {ANNIVERSARY_SHORT}
-            </span>
-            <button
-              type="button"
-              onClick={openMenu}
-              aria-label="Open navigation menu"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              className="flex size-11 items-center justify-center rounded-editorial border border-gold/25 text-ivory transition-colors duration-[var(--duration-fast)] hover:border-gold/60 hover:text-gold"
-            >
-              <Menu aria-hidden className="size-5" strokeWidth={1.5} />
-            </button>
-          </div>
         </div>
       </header>
 
-      <MobileMenu open={menuOpen} onClose={closeMenu} />
+      <MobileMenu
+        open={menuOpen}
+        onClose={closeMenu}
+        activeHref={activeHref}
+        activeCurrent={current}
+      />
     </>
   );
 }

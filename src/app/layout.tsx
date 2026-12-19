@@ -8,6 +8,7 @@ import { ScrollProgress } from "@/components/animation/ScrollProgress";
 import { SmoothScrollProvider } from "@/components/animation/SmoothScrollProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { HomeLandingLoader } from "@/components/shared/HomeLandingLoader";
 import { siteMetadata } from "@/lib/metadata";
 
 const playfair = Playfair_Display({
@@ -25,7 +26,7 @@ const inter = Inter({
 const nastaliq = Noto_Nastaliq_Urdu({
   variable: "--font-nastaliq",
   subsets: ["arabic"],
-  weight: ["400", "700"],
+  weight: ["400"],
   display: "swap",
   preload: false,
 });
@@ -49,6 +50,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
+
+        <HomeLandingLoader />
 
         <SmoothScrollProvider>
           <ScrollProgress />

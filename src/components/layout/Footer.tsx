@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Container } from "@/components/shared/Container";
+import { UrduTribute } from "@/components/shared/UrduTribute";
 import {
   ANNIVERSARY_LABEL,
   ANNIVERSARY_YEAR,
@@ -55,13 +56,6 @@ function FooterColumn({ title, links }: FooterColumnProps) {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-gold/15 bg-deep-green text-ivory">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -right-4 -bottom-10 font-display text-[22vw] leading-none text-gold/[0.04] select-none"
-      >
-        150
-      </span>
-
       <Container size="wide" className="relative py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
@@ -78,10 +72,10 @@ export function Footer() {
             <p className="mt-5 text-[0.625rem] font-medium tracking-[0.24em] text-gold/80 uppercase">
               {ANNIVERSARY_LABEL}
             </p>
-            <p lang="ur" dir="rtl" className="mt-5 text-lg text-ivory/70">
+            <UrduTribute className="mt-5 text-lg text-ivory/70">
               قائدِ اعظم محمد علی جناح
-            </p>
-            <p className="mt-1 text-xs text-ivory/60">{LIFE_YEARS}</p>
+            </UrduTribute>
+            <p className="text-xs text-ivory/65">{LIFE_YEARS}</p>
           </div>
 
           <FooterColumn title="History" links={historyLinks} />
@@ -103,7 +97,7 @@ export function Footer() {
               Every quotation, transcript, and historical image is attributed to its original source
               or holding institution.
             </p>
-            <p className="mt-5 font-display text-sm text-gold/70 italic">{SITE_TAGLINE}</p>
+            <p className="mt-5 font-display text-sm text-gold/85 italic">{SITE_TAGLINE}</p>
           </div>
         </div>
 
