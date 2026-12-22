@@ -1,11 +1,12 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { SiteSearch } from "@/components/search/SiteSearch";
 import { ANNIVERSARY_SHORT, NAV_LINKS, type NavLink } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -34,8 +35,8 @@ function isRouteActive(pathname: string, href: string): boolean {
 function BrandMark() {
   return (
     <span className="flex flex-col items-center">
-      <span className="font-display text-[1.05rem] leading-none font-semibold tracking-[0.2em] text-ivory uppercase transition-colors duration-300 group-hover/brand:text-gold-light sm:text-[1.1rem]">
-        The Legacy
+      <span className="font-display text-[0.95rem] leading-none font-semibold tracking-[0.14em] whitespace-nowrap text-ivory uppercase transition-colors duration-300 group-hover/brand:text-gold-light sm:text-[1.05rem] sm:tracking-[0.18em]">
+        The Quaid&apos;s Portal
       </span>
       <span className="mt-1.5 flex items-center gap-1.5 text-[0.5rem] leading-none font-medium tracking-[0.28em] text-gold/80 uppercase">
         <span aria-hidden className="h-px w-3 bg-gradient-to-r from-transparent to-gold/60" />
@@ -73,15 +74,57 @@ function PillLink({
   );
 }
 
+function SearchPillButton({ onClick }: { onClick: () => void }) {
+  return (
+    <li className="ml-1 border-l border-gold/15 pl-2">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label="Search the website"
+        aria-keyshortcuts="Control+K Meta+K"
+        title="Search the website (Ctrl+K)"
+        className="group/search relative flex items-center gap-1.5 rounded-full px-2.5 py-2 text-[0.6875rem] font-medium tracking-[0.12em] whitespace-nowrap text-ivory/65 uppercase transition-colors duration-300 hover:bg-gold/10 hover:text-gold-light focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:outline-none"
+      >
+        <Search
+          aria-hidden
+          className="size-3.5 transition-transform duration-300 group-hover/search:scale-110"
+          strokeWidth={1.5}
+        />
+        Search
+      </button>
+    </li>
+  );
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [menuPathname, setMenuPathname] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const closeMenu = useCallback(() => setMenuPathname(null), []);
   const openMenu = useCallback(() => setMenuPathname(pathname), [pathname]);
+  const openSearch = useCallback(() => setSearchOpen(true), []);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+  const openSearchFromMenu = useCallback(() => {
+    setMenuPathname(null);
+    setSearchOpen(true);
+  }, []);
   const menuOpen = menuPathname === pathname;
+
+  useEffect(() => {
+    const handleShortcut = (event: globalThis.KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setMenuPathname(null);
+        setSearchOpen((current) => !current);
+      }
+    };
+
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  }, []);
 
   useEffect(() => {
     let frame = 0;
@@ -156,7 +199,7 @@ export function Navbar() {
           <span aria-hidden />
           <Link
             href="/"
-            aria-label="THE LEGACY — Home"
+            aria-label="The Quaid's Portal — Home"
             className="group/brand flex items-center justify-center rounded-full px-3 py-1 focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:outline-none"
           >
             <BrandMark />
@@ -178,11 +221,11 @@ export function Navbar() {
             aria-label="Primary"
             tabIndex={0}
             className={cn(
-              "nav-pill group pointer-events-auto relative inline-flex items-center justify-center overflow-hidden rounded-full border text-ivory backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ease-editorial hover:border-gold/45 hover:bg-deep-green/90 focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green focus-visible:outline-none",
+              "nav-pill group pointer-events-auto relative inline-flex items-center justify-center overflow-hidden rounded-full border text-ivory backdrop-blur-xl hover:border-gold/45 hover:bg-deep-green/90 focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green focus-visible:outline-none",
               surfaceClass,
             )}
           >
-            <div className="grid w-[60rem] shrink-0 grid-cols-[1fr_auto_1fr] items-center px-2 py-1.5">
+            <div className="grid w-[66rem] shrink-0 grid-cols-[1fr_auto_1fr] items-center px-2 py-1.5">
               <ul className="nav-pill-side nav-pill-side-left flex items-center justify-end gap-0.5 pr-2">
                 {DESKTOP_LINKS_LEFT.map((link) => (
                   <PillLink
@@ -196,7 +239,7 @@ export function Navbar() {
 
               <Link
                 href="/"
-                aria-label="THE LEGACY — Home"
+                aria-label="The Quaid's Portal — Home"
                 className="group/brand mx-1 flex shrink-0 items-center justify-center rounded-full px-4 py-1.5 focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:outline-none"
               >
                 <BrandMark />
@@ -211,6 +254,7 @@ export function Navbar() {
                     current={current}
                   />
                 ))}
+                <SearchPillButton onClick={openSearch} />
               </ul>
             </div>
           </nav>
@@ -220,9 +264,11 @@ export function Navbar() {
       <MobileMenu
         open={menuOpen}
         onClose={closeMenu}
+        onOpenSearch={openSearchFromMenu}
         activeHref={activeHref}
         activeCurrent={current}
       />
+      <SiteSearch open={searchOpen} onClose={closeSearch} />
     </>
   );
 }

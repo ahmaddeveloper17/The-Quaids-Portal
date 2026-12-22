@@ -173,26 +173,31 @@
   }
 
   .nav-pill {
-    max-width: 17rem;
+    max-width: 19rem;
     transition:
-      max-width 760ms var(--ease-editorial),
-      background-color var(--duration-base) ease,
-      border-color var(--duration-base) ease,
-      box-shadow var(--duration-base) ease;
+      max-width 900ms var(--ease-editorial) 500ms,
+      background-color 420ms ease,
+      border-color 420ms ease,
+      box-shadow 420ms ease;
+    will-change: max-width;
   }
 
-  .nav-pill:hover,
+  .nav-pill:hover {
+    max-width: 68rem;
+  }
+
   .nav-pill:focus-visible,
   .nav-pill:has(:focus-visible) {
-    max-width: 62rem;
+    max-width: 68rem;
+    transition-delay: 0ms, 0ms, 0ms, 0ms;
   }
 
   .nav-pill-side {
     opacity: 0;
     pointer-events: none;
     transition:
-      opacity 380ms var(--ease-editorial),
-      transform 620ms var(--ease-editorial);
+      opacity 300ms ease 500ms,
+      transform 560ms var(--ease-editorial) 500ms;
   }
 
   .nav-pill-side-left {
@@ -203,25 +208,115 @@
     transform: translateX(-0.85rem);
   }
 
-  .nav-pill:hover .nav-pill-side,
+  .nav-pill:hover .nav-pill-side {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+    transition-duration: 420ms, 760ms;
+    transition-delay: 560ms, 520ms;
+  }
+
   .nav-pill:focus-visible .nav-pill-side,
   .nav-pill:has(:focus-visible) .nav-pill-side {
     opacity: 1;
     pointer-events: auto;
     transform: translateX(0);
-    transition-delay: 100ms, 60ms;
+    transition-duration: 420ms, 760ms;
+    transition-delay: 0ms, 0ms;
   }
 
   @media (hover: none) {
     .nav-pill:focus-within {
-      max-width: 62rem;
+      max-width: 68rem;
+      transition-delay: 0ms, 0ms, 0ms, 0ms;
     }
 
     .nav-pill:focus-within .nav-pill-side {
       opacity: 1;
       pointer-events: auto;
       transform: translateX(0);
+      transition-duration: 420ms, 760ms;
+      transition-delay: 0ms, 0ms;
     }
+  }
+
+  .map-pin {
+    position: relative;
+    display: grid;
+    width: 1.35rem;
+    height: 1.35rem;
+    place-items: center;
+    border: 2px solid var(--color-gold);
+    border-radius: 9999px;
+    padding: 0;
+    background: var(--color-deep-green);
+    box-shadow:
+      0 0 0 4px rgba(198, 161, 91, 0.18),
+      0 8px 20px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transition:
+      background-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .map-pin:hover,
+  .map-pin:focus-visible {
+    background: var(--color-gold);
+    box-shadow:
+      0 0 0 6px rgba(198, 161, 91, 0.28),
+      0 0 22px rgba(198, 161, 91, 0.55);
+  }
+
+  .map-pin[data-active="true"] {
+    background: var(--color-gold);
+    box-shadow:
+      0 0 0 7px rgba(198, 161, 91, 0.3),
+      0 0 26px rgba(198, 161, 91, 0.65);
+  }
+
+  .map-pin-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background: var(--color-ivory);
+    transition:
+      transform 220ms var(--ease-editorial),
+      background-color 220ms ease;
+  }
+
+  .map-pin:hover .map-pin-dot,
+  .map-pin:focus-visible .map-pin-dot,
+  .map-pin[data-active="true"] .map-pin-dot {
+    background: var(--color-deep-green);
+    transform: scale(1.35);
+  }
+
+  .maplibregl-ctrl-group {
+    border: 1px solid rgba(198, 161, 91, 0.28) !important;
+    background: rgba(6, 26, 19, 0.9) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .maplibregl-ctrl-group button {
+    background: transparent !important;
+  }
+
+  .maplibregl-ctrl-group button + button {
+    border-top-color: rgba(198, 161, 91, 0.2) !important;
+  }
+
+  .maplibregl-ctrl-icon {
+    filter: invert(0.82) sepia(0.2) saturate(2) hue-rotate(350deg);
+  }
+
+  .maplibregl-ctrl-attrib {
+    background: rgba(6, 26, 19, 0.78) !important;
+    color: rgba(243, 239, 229, 0.65) !important;
+    font-size: 0.625rem !important;
+  }
+
+  .maplibregl-ctrl-attrib a {
+    color: rgba(198, 161, 91, 0.85) !important;
   }
 }
 
@@ -299,6 +394,7 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

@@ -188,7 +188,7 @@ export function LandingLoader() {
       data-landing-loader
       role="status"
       aria-live="polite"
-      aria-label="Loading The Legacy"
+      aria-label="Loading The Quaid's Portal"
       className="landing-loader-fallback fixed inset-0 z-[300] overflow-hidden bg-deep-green text-ivory motion-reduce:hidden"
       style={{
         opacity: revealing ? 0 : 1,
@@ -215,7 +215,7 @@ export function LandingLoader() {
 
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
           <span className="font-display text-xl tracking-[0.04em] text-ivory sm:text-2xl">
-            THE LEGACY
+            The Quaid&apos;s Portal
           </span>
           <span className="text-kicker font-medium tracking-[0.22em] text-gold/85 uppercase">
             1876–2026
@@ -295,37 +295,14 @@ export function LandingLoader() {
             </svg>
 
             <div
-              className={cn(
-                "relative z-20 animate-[loader-tilt_10s_ease-in-out_infinite] transition-opacity duration-500 ease-editorial [transform-style:preserve-3d]",
-                closing ? "opacity-0" : "opacity-100",
-              )}
-            >
-              <picture>
-                <source srcSet="/loader.avif" type="image/avif" />
-                <source srcSet="/loader.webp" type="image/webp" />
-                <img
-                  src="/loader.png"
-                  alt="Painted portrait of Muhammad Ali Jinnah"
-                  width={565}
-                  height={600}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  draggable={false}
-                  className="h-auto w-[min(122vw,46rem)] max-w-none drop-shadow-[0_32px_70px_rgba(0,0,0,0.6)] select-none"
-                />
-              </picture>
-            </div>
-
-            <div
               aria-hidden
               data-loader-flag
               className={cn(
-                "pointer-events-none absolute top-1/2 left-[6%] z-30 aspect-square w-[22%] -translate-y-1/2 overflow-hidden rounded-full border border-gold/45 bg-pakistan-green shadow-[0_20px_50px_rgba(0,0,0,0.55),0_0_36px_rgba(198,161,91,0.18)] transition-[transform,opacity] duration-500 ease-editorial sm:left-[1%]",
+                "relative z-20 size-[min(46vw,15rem)] drop-shadow-[0_24px_60px_rgba(0,0,0,0.55)] transition-[transform,opacity] duration-500 ease-editorial",
                 closing ? "scale-90 opacity-0" : "scale-100 opacity-100",
               )}
             >
-              <PakistanFlagDisc className="size-full opacity-85 saturate-[0.9]" />
+              <PakistanFlagDisc className="size-full" />
             </div>
 
             <span

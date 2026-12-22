@@ -8,6 +8,7 @@ import { ScrollProgress } from "@/components/animation/ScrollProgress";
 import { SmoothScrollProvider } from "@/components/animation/SmoothScrollProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { BuilderModal } from "@/components/shared/BuilderModal";
 import { HomeLandingLoader } from "@/components/shared/HomeLandingLoader";
 import { siteMetadata } from "@/lib/metadata";
 
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
 
         <HomeLandingLoader />
+        <BuilderModal />
 
         <SmoothScrollProvider>
           <ScrollProgress />

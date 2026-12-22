@@ -10,6 +10,7 @@ An immersive digital historical experience commemorating the life, leadership, a
 **Phase 1 — Foundation: complete.**
 **Phase 2 — Cinematic Homepage: complete.**
 **Phase 3 — 3D, Animation & Scroll Systems: complete.**
+**Phase 4 — Content Pages & Digital Museum: complete.**
 
 - Design tokens, typography, and base styles are in place.
 - The root layout includes the navigation, mobile menu, footer, Lenis smooth-scroll provider, scroll progress bar, and page transitions.
@@ -23,9 +24,7 @@ The homepage is a full cinematic experience composed of eight sections: hero, in
 - **Motion:** GSAP + ScrollTrigger drive the loader-gated hero entrance (masked heading, italic gold accent, arched portrait reveal), word-mask text reveals, section fades, parallax imagery, and the scroll-linked journey camera. The hero's static rings, particles, and portrait respond to a fine-pointer depth parallax and scrub independently as the page scrolls away, with a circular Pakistan flag band filling the outermost ring behind the portrait. Lenis provides smooth scrolling and is synchronized with ScrollTrigger.
 - **Landing loader:** the original painted loader artwork sits at the centre of rotating orbital rings and a progress ring tied to load progress, with a matching circular Pakistan flag band filling the outermost ring behind it. It holds for a minimum 1.5-second fill, then closes with a circular iris transition into the hero.
 - **Accessibility and fallbacks:** `prefers-reduced-motion` replaces the WebGL hero with a static backdrop, disables canvases and scroll-linked reveals, and keeps all content readable. Mobile and touch devices skip the journey canvas and use 2D chapter layouts. Navigation exposes the active homepage section with `aria-current="location"`, and image credits, source links, the hero scroll cue, timeline tabs (click, arrow keys, Home/End), and related-milestone controls are keyboard accessible.
-- **Content:** the homepage publishes verified excerpts, quotations, timeline milestones, speeches, and museum previews from the content registry. Content routes still display a clearly labelled curatorial note until their full verified material is published in later phases.
-
-Phases 4–6 deliver full historical content, the digital museum, interactive map, and editorial features.
+- **Content:** all primary routes now publish complete editorial pages from the content registry: biography chapters, the full interactive timeline, the Pakistan Movement, the speech archive, the vision and quotations, the digital museum, the interactive historical map, the legacy chapters, and the sources and image-credit registry. Every page links its material back to the source records and image credits.
 
 ## Tech Stack
 

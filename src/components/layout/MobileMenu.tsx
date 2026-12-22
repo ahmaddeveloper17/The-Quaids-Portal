@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 
 import { ANNIVERSARY_LABEL, NAV_LINKS, SITE_TAGLINE } from "@/lib/constants";
 import { cn, formatIndex } from "@/lib/utils";
@@ -11,6 +11,7 @@ import { cn, formatIndex } from "@/lib/utils";
 type MobileMenuProps = {
   open: boolean;
   onClose: () => void;
+  onOpenSearch: () => void;
   activeHref?: string | null;
   activeCurrent?: "page" | "location";
 };
@@ -18,6 +19,7 @@ type MobileMenuProps = {
 export function MobileMenu({
   open,
   onClose,
+  onOpenSearch,
   activeHref = null,
   activeCurrent = "page",
 }: MobileMenuProps) {
@@ -82,13 +84,24 @@ export function MobileMenu({
     };
   }, [open, onClose]);
 
-  if (!open) {
-    return null;
-  }
-
   return (
-    <div className="fixed inset-0 z-[var(--z-overlay)] xl:hidden">
-      <div aria-hidden className="absolute inset-0 bg-deep-green/80" onClick={onClose} />
+    <div
+      aria-hidden={!open}
+      inert={!open}
+      data-open={open}
+      className={cn(
+        "fixed inset-0 z-[var(--z-overlay)] overflow-hidden xl:hidden",
+        open ? "pointer-events-auto" : "pointer-events-none",
+      )}
+    >
+      <div
+        aria-hidden
+        onClick={onClose}
+        className={cn(
+          "absolute inset-0 bg-deep-green/80 backdrop-blur-sm transition-opacity duration-500 ease-editorial",
+          open ? "opacity-100" : "opacity-0",
+        )}
+      />
 
       <div
         ref={panelRef}
@@ -96,10 +109,15 @@ export function MobileMenu({
         role="dialog"
         aria-modal="true"
         aria-label="Site navigation"
-        className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-gold/15 bg-deep-green text-ivory shadow-deep"
+        className={cn(
+          "absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-gold/15 bg-deep-green text-ivory shadow-deep transition-transform duration-700 ease-editorial will-change-transform",
+          open ? "translate-x-0" : "translate-x-full",
+        )}
       >
         <div className="flex h-[var(--header-height)] shrink-0 items-center justify-between border-b border-gold/15 px-6">
-          <span className="font-display text-lg tracking-[0.16em] uppercase">The Legacy</span>
+          <span className="font-display text-lg tracking-[0.14em] whitespace-nowrap uppercase">
+            The Quaid&apos;s Portal
+          </span>
           <button
             ref={closeButtonRef}
             type="button"
@@ -121,36 +139,76 @@ export function MobileMenu({
               const isActive = activeHref
                 ? link.href === activeHref
                 : pathname === link.href || pathname.startsWith(`${link.href}/`);
+              const itemStyle = open ? { transitionDelay: `${120 + index * 35}ms` } : undefined;
 
               return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={onClose}
-                    aria-current={isActive ? activeCurrent : undefined}
+                <Fragment key={link.href}>
+                  <li
+                    style={itemStyle}
                     className={cn(
-                      "group -mx-3 flex items-baseline justify-between gap-4 rounded-editorial px-3 py-4 font-display text-2xl transition-colors duration-300",
-                      isActive
-                        ? "bg-gold/10 text-gold"
-                        : "text-ivory hover:bg-ivory/[0.04] hover:text-gold-light",
+                      "transition-[opacity,transform] duration-500 ease-editorial",
+                      open ? "translate-x-0 opacity-100" : "translate-x-5 opacity-0",
                     )}
                   >
-                    <span>{link.label}</span>
-                    <span
+                    <Link
+                      href={link.href}
+                      onClick={onClose}
+                      aria-current={isActive ? activeCurrent : undefined}
                       className={cn(
-                        "flex items-center gap-3 font-body text-[0.625rem] tracking-[0.22em] uppercase transition-all duration-300 group-hover:gap-4",
-                        isActive ? "text-gold/80" : "text-ivory/60 group-hover:text-gold/80",
+                        "group -mx-3 flex items-baseline justify-between gap-4 rounded-editorial px-3 py-4 font-display text-2xl transition-colors duration-300",
+                        isActive
+                          ? "bg-gold/10 text-gold"
+                          : "text-ivory hover:bg-ivory/[0.04] hover:text-gold-light",
                       )}
                     >
-                      {formatIndex(index + 1)}
-                      <ArrowUpRight
-                        aria-hidden
-                        className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        strokeWidth={1.5}
-                      />
-                    </span>
-                  </Link>
-                </li>
+                      <span>{link.label}</span>
+                      <span
+                        className={cn(
+                          "flex items-center gap-3 font-body text-[0.625rem] tracking-[0.22em] uppercase transition-all duration-300 group-hover:gap-4",
+                          isActive ? "text-gold/80" : "text-ivory/60 group-hover:text-gold/80",
+                        )}
+                      >
+                        {formatIndex(index + 1)}
+                        <ArrowUpRight
+                          aria-hidden
+                          className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          strokeWidth={1.5}
+                        />
+                      </span>
+                    </Link>
+                  </li>
+
+                  {link.href === "/legacy" ? (
+                    <li
+                      style={
+                        open ? { transitionDelay: `${120 + (index + 0.5) * 35}ms` } : undefined
+                      }
+                      className={cn(
+                        "transition-[opacity,transform] duration-500 ease-editorial",
+                        open ? "translate-x-0 opacity-100" : "translate-x-5 opacity-0",
+                      )}
+                    >
+                      <button
+                        type="button"
+                        onClick={onOpenSearch}
+                        className="group -mx-3 flex w-[calc(100%+1.5rem)] items-center justify-between gap-4 rounded-editorial px-3 py-4 text-left font-display text-2xl text-ivory transition-colors duration-300 hover:bg-ivory/[0.04] hover:text-gold-light"
+                      >
+                        <span className="flex items-center gap-3">
+                          <Search aria-hidden className="size-5 text-gold" strokeWidth={1.5} />
+                          Search
+                        </span>
+                        <span className="flex items-center gap-3 font-body text-[0.625rem] tracking-[0.22em] text-ivory/60 uppercase transition-all duration-300 group-hover:text-gold/80">
+                          The archive
+                          <ArrowUpRight
+                            aria-hidden
+                            className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            strokeWidth={1.5}
+                          />
+                        </span>
+                      </button>
+                    </li>
+                  ) : null}
+                </Fragment>
               );
             })}
           </ol>

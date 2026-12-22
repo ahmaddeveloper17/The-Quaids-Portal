@@ -121,7 +121,7 @@ export function HeroSection() {
   const [heroInView, setHeroInView] = useState(true);
   const heroRef = useRef<HTMLElement>(null);
   const entranceRef = useRef<gsap.core.Timeline | null>(null);
-  const portraitCredit = IMAGE_CREDITS.jinnah1945;
+  const portraitCredit = IMAGE_CREDITS.jinnah1910;
 
   useEffect(() => {
     if (!canRenderScene) {
@@ -521,16 +521,16 @@ export function HeroSection() {
                 <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[0.25rem]">
                   <div data-hero-portrait-image className="absolute inset-0">
                     <ResponsivePicture
-                      base="/images/optimized/hero-portrait"
-                      widths={[384, 512, 640, 768, 835]}
+                      base="/images/optimized/hero-portrait-1910"
+                      widths={[384, 512, 640, 768, 900]}
                       fallbackWidth={640}
                       sizes="(min-width: 1024px) 384px, (min-width: 640px) 256px, 216px"
-                      alt="Muhammad Ali Jinnah, photographed in 1945, wearing a dark suit and tie."
-                      width={835}
-                      height={1276}
+                      alt="Muhammad Ali Jinnah, photographed circa 1910, wearing a dark suit and tie."
+                      width={900}
+                      height={1090}
                       fill
                       priority
-                      className="object-cover object-[50%_16%] saturate-[0.85]"
+                      className="object-cover object-[50%_18%] saturate-[0.85]"
                     />
                   </div>
                   <div
@@ -544,7 +544,7 @@ export function HeroSection() {
               data-hero-caption
               className="mt-3 flex flex-col gap-0.5 px-1 text-center text-[0.6875rem] leading-relaxed text-ivory/65 lg:text-left"
             >
-              <span>Muhammad Ali Jinnah, 1945.</span>
+              <span>Muhammad Ali Jinnah, circa 1910.</span>
               <a
                 href={portraitCredit.sourceUrl}
                 target="_blank"
