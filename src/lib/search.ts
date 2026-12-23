@@ -1,4 +1,5 @@
 import { JOURNEY_CHAPTERS } from "@/content/biography";
+import { FAMILY_MEMBERS } from "@/content/family";
 import { FULL_TIMELINE_EVENTS } from "@/content/full-timeline";
 import { LEGACY_CHAPTERS } from "@/content/legacy";
 import { MOVEMENT_CHAPTERS } from "@/content/movement";
@@ -58,6 +59,12 @@ const PAGE_SEARCH_META: Record<NavHref, { description: string; keywords: string 
     description:
       "Reflect on Jinnah's final year, his constitutional inheritance, and his enduring place in national memory.",
     keywords: "after independence final year Mazar-e-Quaid mausoleum national memory",
+  },
+  "/family-tree": {
+    description:
+      "Explore Jinnah's parents, seven siblings, both wives, daughter Dina Wadia, and later descendants with source notes.",
+    keywords:
+      "family tree parents siblings Jinnahbhai Poonja Mithibai Fatima Jinnah Emibai Rattanbai Dina Wadia Nusli Wadia descendants",
   },
   "/sources": {
     description:
@@ -157,6 +164,14 @@ export const SEARCH_INDEX: ReadonlyArray<SearchEntry> = [
     description: chapter.summary,
     href: `/legacy#${chapter.id}`,
     keywords: chapter.period,
+  })),
+  ...FAMILY_MEMBERS.map((member) => ({
+    id: `family-${member.id}`,
+    title: member.name,
+    category: `Family Tree · ${member.relation}`,
+    description: member.summary,
+    href: "/family-tree",
+    keywords: `${member.relation} ${"lifespan" in member ? member.lifespan : ""} ${member.detail}`,
   })),
   ...SOURCES.map((source) => ({
     id: `source-${source.id}`,

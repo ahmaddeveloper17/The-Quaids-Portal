@@ -1,10 +1,11 @@
-import { ArrowUpRight, BadgeCheck, Info, VolumeX } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Info, Volume2, VolumeX } from "lucide-react";
 
 import { AnimatedSection } from "@/components/animation/AnimatedSection";
 import { RevealText } from "@/components/animation/RevealText";
 import { SourceLinks } from "@/components/home/SourceLinks";
 import { Container } from "@/components/shared/Container";
 import { ImageWithCredit } from "@/components/shared/ImageWithCredit";
+import { SpeechAudioPlayer } from "@/components/speeches/SpeechAudioPlayer";
 import { PageCTA } from "@/components/shared/PageCTA";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { SPEECHES } from "@/content/speeches";
@@ -34,7 +35,7 @@ export default function SpeechesPage() {
                 <RevealText text="The voice of a new nation." />
               </h2>
               <p className="mt-6 max-w-2xl text-base leading-[1.9] text-ivory/75">
-                The archive begins with the two addresses Jinnah delivered at the inauguration of
+                The archive began with the two addresses Jinnah delivered at the inauguration of
                 Pakistan&apos;s first Constituent Assembly. Both excerpts follow the official record
                 published by the National Assembly of Pakistan.
               </p>
@@ -71,6 +72,7 @@ export default function SpeechesPage() {
             {SPEECHES.map((speech, index) => {
               const image = "image" in speech ? speech.image : undefined;
               const imageCredit = "imageCredit" in speech ? speech.imageCredit : undefined;
+              const audio = "audio" in speech ? speech.audio : undefined;
 
               return (
                 <AnimatedSection key={speech.id} id={speech.slug}>
@@ -118,12 +120,20 @@ export default function SpeechesPage() {
                               Audio
                             </dt>
                             <dd className="mt-1 flex items-center gap-2 text-sm text-ivory/80">
-                              <VolumeX
-                                aria-hidden
-                                className="size-3.5 text-gold/70"
-                                strokeWidth={1.5}
-                              />
-                              {speech.audioAvailable ? "Available" : "Not included"}
+                              {audio ? (
+                                <Volume2
+                                  aria-hidden
+                                  className="size-3.5 text-gold"
+                                  strokeWidth={1.5}
+                                />
+                              ) : (
+                                <VolumeX
+                                  aria-hidden
+                                  className="size-3.5 text-gold/70"
+                                  strokeWidth={1.5}
+                                />
+                              )}
+                              {audio ? "Recording available" : "No verified recording"}
                             </dd>
                           </div>
                         </dl>
@@ -144,6 +154,22 @@ export default function SpeechesPage() {
                         <p className="mt-7 border-t border-gold/15 pt-5 text-xs leading-relaxed text-ivory/60">
                           {speech.transcriptStatus}.
                         </p>
+
+                        {audio ? (
+                          <div className="mt-6">
+                            <SpeechAudioPlayer audio={audio} />
+                          </div>
+                        ) : (
+                          <p className="mt-5 flex items-start gap-2.5 border border-gold/15 bg-deep-green/40 p-4 text-xs leading-relaxed text-ivory/60">
+                            <VolumeX
+                              aria-hidden
+                              className="mt-0.5 size-4 shrink-0 text-gold/70"
+                              strokeWidth={1.5}
+                            />
+                            No verified complete recording of this address is known to survive. The
+                            official transcript is the surviving record.
+                          </p>
+                        )}
 
                         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                           <a
@@ -206,9 +232,10 @@ export default function SpeechesPage() {
           <AnimatedSection className="mt-12 flex flex-col gap-3 border-t border-gold/15 pt-6 sm:flex-row sm:items-start">
             <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-gold/80" strokeWidth={1.5} />
             <p className="text-xs leading-relaxed text-ivory/65">
-              Audio recordings are not currently included in this archive. No audio, video, or
-              transcript text has been invented or synthesised. The transcript status and original
-              source are shown for every entry.
+              A historical recording of the 14 August 1947 reply is included with its entry. The 11
+              August 1947 address survives as an official transcript; no verified complete recording
+              of it is known. No words have been invented or synthesised, and the transcript status
+              and original source are shown for every entry.
             </p>
           </AnimatedSection>
         </Container>

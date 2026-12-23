@@ -39,7 +39,7 @@ export default function SourcesPage() {
         eyebrow="Research"
         title="Sources & Research Notes"
         description={PAGE_METADATA.sources.description}
-        index="IX"
+        index="X"
       />
 
       <section

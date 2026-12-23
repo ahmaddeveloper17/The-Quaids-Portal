@@ -1,1 +1,1 @@
-export type { Speech } from "@/schemas/speech.schema";
+export type { Speech, SpeechAudio } from "@/schemas/speech.schema";

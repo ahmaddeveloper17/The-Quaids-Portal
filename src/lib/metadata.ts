@@ -92,6 +92,12 @@ export const PAGE_METADATA = {
     description:
       "The enduring influence of Muhammad Ali Jinnah's life, leadership, and vision in Pakistan and beyond.",
   },
+  "family-tree": {
+    path: "/family-tree",
+    title: "Family Tree",
+    description:
+      "Explore the family of Muhammad Ali Jinnah, from his parents and seven siblings to his daughter Dina Wadia and his great-grandsons, with source notes.",
+  },
   sources: {
     path: "/sources",
     title: "Sources & Research Notes",

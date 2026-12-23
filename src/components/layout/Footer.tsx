@@ -16,6 +16,7 @@ const HISTORY_HREFS: ReadonlyArray<string> = [
   "/timeline",
   "/pakistan-movement",
   "/legacy",
+  "/family-tree",
 ];
 
 const EXPLORE_HREFS: ReadonlyArray<string> = [

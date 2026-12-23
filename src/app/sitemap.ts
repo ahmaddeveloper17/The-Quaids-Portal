@@ -12,6 +12,7 @@ const priorities: Record<PageMetadataKey, number> = {
   museum: 0.7,
   "interactive-map": 0.7,
   legacy: 0.7,
+  "family-tree": 0.7,
   sources: 0.5,
 };
 

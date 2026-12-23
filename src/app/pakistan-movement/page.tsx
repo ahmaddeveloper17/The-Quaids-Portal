@@ -17,7 +17,7 @@ export const metadata = getPageMetadata("pakistan-movement");
 const MOVEMENT_FACTS = [
   { value: "1906", label: "Muslim League founded at Dhaka" },
   { value: "1940", label: "Lahore Resolution adopted" },
-  { value: "1947", label: "Pakistan becomes independent" },
+  { value: "1947", label: "Pakistan became independent" },
 ] as const;
 
 export default function PakistanMovementPage() {

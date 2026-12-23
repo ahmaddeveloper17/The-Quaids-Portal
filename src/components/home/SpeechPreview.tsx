@@ -7,6 +7,7 @@ import { SourceLinks } from "@/components/home/SourceLinks";
 import { Container } from "@/components/shared/Container";
 import { ImageWithCredit } from "@/components/shared/ImageWithCredit";
 import { SectionKicker } from "@/components/shared/SectionKicker";
+import { SpeechAudioPlayer } from "@/components/speeches/SpeechAudioPlayer";
 import { SPEECHES } from "@/content/speeches";
 
 export function SpeechPreview() {
@@ -16,6 +17,8 @@ export function SpeechPreview() {
   if (!address || !reply) {
     return null;
   }
+
+  const replyAudio = "audio" in reply ? reply.audio : undefined;
 
   return (
     <section
@@ -146,6 +149,8 @@ export function SpeechPreview() {
                   {reply.transcriptStatus}.
                 </p>
 
+                {replyAudio ? <SpeechAudioPlayer audio={replyAudio} className="mt-6" /> : null}
+
                 <div className="mt-auto flex flex-col gap-4 pt-7">
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                     <Link
@@ -182,9 +187,10 @@ export function SpeechPreview() {
         >
           <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-gold/80" strokeWidth={1.5} />
           <p className="text-xs leading-relaxed text-ivory/65">
-            Audio recordings are not currently included in this archive. The quotations above are
-            text excerpts from the official records; no audio, video, or transcript text has been
-            invented or synthesised.
+            The 11 August address survives as an official transcript; no verified complete recording
+            of it is known. The 14 August reply can be heard in the speeches archive. The quotations
+            above are text excerpts from the official records; no words have been invented or
+            synthesised.
           </p>
         </AnimatedSection>
       </Container>

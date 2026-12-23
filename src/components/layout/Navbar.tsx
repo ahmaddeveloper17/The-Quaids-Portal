@@ -83,16 +83,37 @@ function SearchPillButton({ onClick }: { onClick: () => void }) {
         aria-label="Search the website"
         aria-keyshortcuts="Control+K Meta+K"
         title="Search the website (Ctrl+K)"
-        className="group/search relative flex items-center gap-1.5 rounded-full px-2.5 py-2 text-[0.6875rem] font-medium tracking-[0.12em] whitespace-nowrap text-ivory/65 uppercase transition-colors duration-300 hover:bg-gold/10 hover:text-gold-light focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:outline-none"
+        className="group/search flex size-9 items-center justify-center rounded-full text-ivory/65 transition-colors duration-300 hover:bg-gold/10 hover:text-gold-light focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:outline-none"
       >
         <Search
           aria-hidden
-          className="size-3.5 transition-transform duration-300 group-hover/search:scale-110"
+          className="size-4 transition-transform duration-300 group-hover/search:scale-110"
           strokeWidth={1.5}
         />
-        Search
       </button>
     </li>
+  );
+}
+
+function SearchIconButton({ onClick, className }: { onClick: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Search the website"
+      aria-keyshortcuts="Control+K Meta+K"
+      title="Search the website (Ctrl+K)"
+      className={cn(
+        "group/search flex size-11 items-center justify-center rounded-full border border-gold/20 bg-ivory/5 text-ivory transition-colors duration-300 hover:border-gold/50 hover:bg-gold/10 hover:text-gold focus-visible:ring-1 focus-visible:ring-gold/60 focus-visible:outline-none",
+        className,
+      )}
+    >
+      <Search
+        aria-hidden
+        className="size-4 transition-transform duration-300 group-hover/search:scale-110"
+        strokeWidth={1.5}
+      />
+    </button>
   );
 }
 
@@ -196,7 +217,7 @@ export function Navbar() {
             surfaceClass,
           )}
         >
-          <span aria-hidden />
+          <SearchIconButton onClick={openSearch} className="justify-self-start" />
           <Link
             href="/"
             aria-label="The Quaid's Portal — Home"
@@ -219,14 +240,13 @@ export function Navbar() {
         <div className="hidden justify-center xl:flex">
           <nav
             aria-label="Primary"
-            tabIndex={0}
             className={cn(
-              "nav-pill group pointer-events-auto relative inline-flex items-center justify-center overflow-hidden rounded-full border text-ivory backdrop-blur-xl hover:border-gold/45 hover:bg-deep-green/90 focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-deep-green focus-visible:outline-none",
+              "pointer-events-auto inline-flex items-center justify-center rounded-full border text-ivory backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ease-editorial",
               surfaceClass,
             )}
           >
             <div className="grid w-[66rem] shrink-0 grid-cols-[1fr_auto_1fr] items-center px-2 py-1.5">
-              <ul className="nav-pill-side nav-pill-side-left flex items-center justify-end gap-0.5 pr-2">
+              <ul className="flex items-center justify-end gap-0.5 pr-2">
                 {DESKTOP_LINKS_LEFT.map((link) => (
                   <PillLink
                     key={link.href}
@@ -245,7 +265,7 @@ export function Navbar() {
                 <BrandMark />
               </Link>
 
-              <ul className="nav-pill-side nav-pill-side-right flex items-center justify-start gap-0.5 pl-2">
+              <ul className="flex items-center justify-start gap-0.5 pl-2">
                 {DESKTOP_LINKS_RIGHT.map((link) => (
                   <PillLink
                     key={link.href}

@@ -12,13 +12,13 @@ export const metadata = getPageMetadata("vision");
 
 const PRINCIPLE_NOTES = {
   Equality:
-    "Citizenship, not community, is the foundation of the state. Jinnah's address places the protection of every citizen's faith and person at the centre of public duty.",
+    "Citizenship, not community, is the foundation of the state. Jinnah's address placed the protection of every citizen's faith and person at the centre of public duty.",
   Justice:
     "Law and order are not abstractions. The first duty of government is to secure life, property, and religious belief so that citizens can live without fear.",
   Unity:
-    "A single state requires a shared political language. The address insists that all citizens begin from the same legal standing, whatever their background.",
+    "A single state requires a shared political language. The address insisted that all citizens begin from the same legal standing, whatever their background.",
   Welfare:
-    "The measure of the new state is the condition of its ordinary people. Jinnah directs attention to the masses and the poor as the proper object of government.",
+    "The measure of the new state is the condition of its ordinary people. Jinnah directed attention to the masses and the poor as the proper object of government.",
 } as const;
 
 const CARD_SURFACES = [

@@ -54,6 +54,20 @@ export const SOURCES = [
       "Official proceedings PDF. The printed record notes that the President's reply was not corrected by him.",
   },
   {
+    id: "bbc-jinnah-recordings",
+    title: "The search for Jinnah's vision of Pakistan",
+    author: "Shahzeb Jillani",
+    institution: "BBC News",
+    shortLabel: "BBC News · Jinnah recordings",
+    url: "https://www.bbc.com/news/world-asia-24034873",
+    publishedDate: "2013-09-11",
+    accessDate: ACCESS_DATE,
+    type: "secondary",
+    verificationStatus: "verified-secondary",
+    notes:
+      "Reports the archival search for recordings of Jinnah's 1947 Constituent Assembly addresses: the 11 August address survives in transcript, while the 14 August reply was recorded in Karachi by All India Radio engineers.",
+  },
+  {
     id: "na-parliamentary-history",
     title: "Parliamentary History",
     institution: "National Assembly of Pakistan",
@@ -229,6 +243,60 @@ export const SOURCES = [
     verificationStatus: "verified-secondary",
     notes:
       "Public-domain signature; original by Irfan0552007, vectorised by Edu!. Kept as SVG without modification.",
+  },
+  {
+    id: "quaid-academy-life-times",
+    title: "Quaid-i-Azam Mohammad Ali Jinnah: His Life and Times (1876–1948)",
+    author: "Quaid-i-Azam Academy",
+    institution: "Quaid-i-Azam Academy, Government of Pakistan",
+    shortLabel: "Quaid-i-Azam Academy · Life & Times",
+    url: "https://fromjinnahtoquaid.gov.pk/files/Quaid-i-Azam%20Life%20%26%20Times%20.docx.pdf",
+    accessDate: ACCESS_DATE,
+    type: "secondary",
+    verificationStatus: "verified-secondary",
+    notes:
+      "Official biographical reference published by the Government of Pakistan. Records the seven children in order of seniority, the 1874 marriage of Jinnahbhai Poonja and Mithibai, the February 1892 marriage to Emibai, the 19 April 1918 marriage to Ruttie, and Dina's birth in London in August 1919. Differs from Dawn on the timing of Emibai's death.",
+  },
+  {
+    id: "dawn-jinnah-family",
+    title: "Fact file: Jinnah's family",
+    author: "Ishrat Husain",
+    institution: "Dawn",
+    shortLabel: "Dawn · Fact file: Jinnah's family",
+    url: "https://www.dawn.com/news/966022",
+    publishedDate: "2009-12-26",
+    accessDate: ACCESS_DATE,
+    type: "secondary",
+    verificationStatus: "corroborated",
+    notes:
+      "Feature on Jinnah's parents, siblings, marriages, and descendants. Describes Emibai's death a few weeks after Jinnah sailed, Dina's marriage to Neville Wadia, and her grandsons Ness and Jehangir Wadia. Uses some name spellings that differ from the Academy's list.",
+  },
+  {
+    id: "dawn-dina-obituary",
+    title: "Quaid's daughter Dina passes away in New York",
+    author: "Jawed Naqvi and Masood Haider",
+    institution: "Dawn",
+    shortLabel: "Dawn · Dina Wadia obituary (2017)",
+    url: "https://www.dawn.com/news/1368091",
+    publishedDate: "2017-11-03",
+    accessDate: ACCESS_DATE,
+    type: "secondary",
+    verificationStatus: "verified-secondary",
+    notes:
+      "Reports Dina Wadia's death in New York on 2 November 2017 and names her surviving children Nusli N. Wadia and Diana N. Wadia, along with Ness and Jeh Wadia. Also records her marriage to Neville Wadia in 1938.",
+  },
+  {
+    id: "nazaria-fatima-jinnah",
+    title: "Life Sketch of Mohtarma Fatima Jinnah",
+    author: "Nazaria-i-Pakistan Trust",
+    institution: "Nazaria-i-Pakistan Trust",
+    shortLabel: "Nazaria-i-Pakistan Trust · Fatima Jinnah",
+    url: "https://www.nazariapak.info/Madar-i-Millat/life-Sketch.php",
+    accessDate: ACCESS_DATE,
+    type: "secondary",
+    verificationStatus: "corroborated",
+    notes:
+      "Institutional life sketch of Fatima Jinnah. Records her birth in 1893, her dental education and clinic in Bombay, her role beside her brother, and her death in Karachi on 9 July 1967. Its account of her father's death year differs from some other references and is not used here.",
   },
 ] as const satisfies ReadonlyArray<HistorySource>;
 

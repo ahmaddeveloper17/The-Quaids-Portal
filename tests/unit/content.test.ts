@@ -13,6 +13,12 @@ import {
 } from "@/schemas/historical-content.schema";
 import { speechSchema } from "@/schemas/speech.schema";
 import { HOME_INTRODUCTION, JOURNEY_CHAPTERS } from "@/content/biography";
+import {
+  FAMILY_GENERATIONS,
+  FAMILY_MEMBERS,
+  FAMILY_MEMBER_COUNT,
+  type FamilyMember,
+} from "@/content/family";
 import { IMAGE_CREDITS } from "@/content/image-credits";
 import { MUSEUM_ARTIFACTS } from "@/content/museum";
 import { QUOTATIONS } from "@/content/quotations";
@@ -122,13 +128,12 @@ describe("timeline preview", () => {
 });
 
 describe("speeches", () => {
-  it("contains verified, attributed transcripts without fabricated audio", () => {
+  it("contains verified, attributed transcripts and sourced historical audio", () => {
     expect(SPEECHES).toHaveLength(2);
     expect(new Set(SPEECHES.map((speech) => speech.slug)).size).toBe(2);
 
     for (const speech of SPEECHES) {
       expect(() => speechSchema.parse(speech)).not.toThrow();
-      expect(speech.audioAvailable).toBe(false);
       expect(speech.transcriptStatus).toMatch(/National Assembly of Pakistan/);
 
       const primarySource = requireSource(speech.sourceIds[0]);
@@ -145,7 +150,11 @@ describe("speeches", () => {
     }
 
     expect(SPEECHES[0]?.dateISO).toBe("1947-08-11");
+    expect("audio" in SPEECHES[0] && SPEECHES[0].audio).toBeFalsy();
     expect(SPEECHES[1]?.dateISO).toBe("1947-08-14");
+    expect("audio" in SPEECHES[1] && SPEECHES[1].audio?.embedUrl).toMatch(
+      /^https:\/\/w\.soundcloud\.com\/player\//,
+    );
   });
 });
 
@@ -191,6 +200,37 @@ describe("museum artifacts", () => {
       }
 
       expectImageExists(artifact.image.src);
+    }
+  });
+});
+
+describe("family tree", () => {
+  it("links generations to sourced members and checks every portrait file", () => {
+    expect(FAMILY_MEMBER_COUNT).toBe(17);
+    const memberIds = FAMILY_MEMBERS.map((member) => member.id);
+    expect(new Set(memberIds).size).toBe(memberIds.length);
+
+    const generationalIds = FAMILY_GENERATIONS.flatMap((generation) => generation.memberIds);
+    expect([...generationalIds].sort()).toEqual([...memberIds].sort());
+
+    const members: ReadonlyArray<FamilyMember> = FAMILY_MEMBERS;
+    for (const member of members) {
+      expect(member.sourceIds.length).toBeGreaterThan(0);
+
+      for (const id of member.sourceIds) {
+        expect(knownSourceIds.has(id), `Unknown source: ${id}`).toBe(true);
+      }
+
+      if (member.photo) {
+        expectImageExists(member.photo.src);
+        expect(member.photo.credit.length).toBeGreaterThan(0);
+        expect(member.photo.license.length).toBeGreaterThan(0);
+        expect(member.photo.sourceUrl).toMatch(/^https:\/\//);
+
+        if (member.photo.license.startsWith("CC BY")) {
+          expect(member.photo.licenseUrl, `${member.name} needs a licence URL`).toBeTruthy();
+        }
+      }
     }
   });
 });

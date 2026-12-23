@@ -22,9 +22,9 @@ export const MOVEMENT_CHAPTERS: ReadonlyArray<MovementChapter> = [
     summary:
       "The All-India Muslim League was founded at Dhaka in December 1906, a year after the partition of Bengal had sharpened Muslim political organisation. The League's early leaders sought safeguards within the British Indian system, while Jinnah—already a leading barrister and Congress figure—joined in 1913 and became its president in 1916.",
     keyPoints: [
-      "The Muslim League is founded at Dhaka in 1906.",
-      "Jinnah joins the League in 1913 after years in the Congress.",
-      "The Lucknow Pact of 1916 sees the Congress and the League agree on a shared constitutional programme.",
+      "The Muslim League was founded at Dhaka in 1906.",
+      "Jinnah joined the League in 1913 after years in the Congress.",
+      "The Lucknow Pact of 1916 saw the Congress and the League agree on a shared constitutional programme.",
     ],
     sourceIds: ["britannica-jinnah", "bbc-jinnah", "na-gazette-2013"],
     image: {
@@ -43,9 +43,9 @@ export const MOVEMENT_CHAPTERS: ReadonlyArray<MovementChapter> = [
     summary:
       "As constitutional negotiations stalled, Jinnah presented the Muslim League's Fourteen Points in 1929. The programme set out safeguards for Muslim political rights, religious liberty, and representation. The Round Table Conferences and the Government of India Act of 1935 reshaped the arena in which the League would later contest elections.",
     keyPoints: [
-      "Jinnah presents the Fourteen Points in 1929.",
-      "The League presses for constitutional safeguards rather than separation.",
-      "The Government of India Act of 1935 expands provincial electorates and autonomy.",
+      "Jinnah presented the Fourteen Points in 1929.",
+      "The League pressed for constitutional safeguards rather than separation.",
+      "The Government of India Act of 1935 expanded provincial electorates and autonomy.",
     ],
     sourceIds: ["britannica-jinnah", "bbc-jinnah"],
   },
@@ -57,9 +57,9 @@ export const MOVEMENT_CHAPTERS: ReadonlyArray<MovementChapter> = [
     summary:
       "At its session in Lahore on 22–24 March 1940, the All-India Muslim League adopted the resolution that transformed the demand for safeguards into a demand for independent states in the Muslim-majority regions of north-western and eastern India. The resolution gave the movement a clear public objective and a national platform.",
     keyPoints: [
-      "The League meets at Lahore in March 1940.",
+      "The League met at Lahore in March 1940.",
       "The resolution calls for independent states in Muslim-majority regions.",
-      "The demand becomes the central programme of the League.",
+      "The demand became the central programme of the League.",
     ],
     sourceIds: ["na-gazette-2013", "britannica-jinnah"],
     image: {
@@ -78,9 +78,9 @@ export const MOVEMENT_CHAPTERS: ReadonlyArray<MovementChapter> = [
     summary:
       "The Second World War changed the political arithmetic of British India. The Cripps Mission of 1942, the Gandhi–Jinnah talks of 1944, and the Simla Conference of 1945 all failed to bridge the gap between the League and the Congress. Each round of negotiation reinforced the League's insistence that Muslim-majority areas required a distinct constitutional arrangement.",
     keyPoints: [
-      "The Cripps Mission opens a new round of constitutional talks in 1942.",
-      "Jinnah and Gandhi meet in Bombay in September 1944.",
-      "The Simla Conference of 1945 ends without agreement.",
+      "The Cripps Mission opened a new round of constitutional talks in 1942.",
+      "Jinnah and Gandhi met in Bombay in September 1944.",
+      "The Simla Conference of 1945 ended without agreement.",
     ],
     sourceIds: ["britannica-jinnah", "commons-jinnah-gandhi-1944"],
     image: {
@@ -99,9 +99,9 @@ export const MOVEMENT_CHAPTERS: ReadonlyArray<MovementChapter> = [
     summary:
       "The provincial elections of 1946 demonstrated the Muslim League's organisational reach. The Cabinet Mission arrived in Delhi to negotiate the transfer of power, but its plan could not reconcile the League's demand for Pakistan with the Congress vision of a united India. The political deadlock moved inexorably toward partition.",
     keyPoints: [
-      "The League campaigns across the Muslim-majority provinces.",
-      "The Cabinet Mission proposes a complex federal arrangement.",
-      "No settlement is reached between the League and the Congress.",
+      "The League campaigned across the Muslim-majority provinces.",
+      "The Cabinet Mission proposed a complex federal arrangement.",
+      "No settlement was reached between the League and the Congress.",
     ],
     sourceIds: ["britannica-jinnah", "na-parliamentary-history"],
   },
@@ -113,9 +113,9 @@ export const MOVEMENT_CHAPTERS: ReadonlyArray<MovementChapter> = [
     summary:
       "On 3 June 1947 the British government announced its plan for partition. Jinnah broadcast his acceptance, and on 14 August Pakistan came into being as an independent Dominion. The following day he was sworn in as Governor-General, leading a new state through the first months of independence.",
     keyPoints: [
-      "The 3 June plan sets the timetable for partition.",
-      "Pakistan becomes an independent Dominion on 14 August 1947.",
-      "Jinnah is sworn in as the first Governor-General on 15 August.",
+      "The 3 June plan set the timetable for partition.",
+      "Pakistan became an independent Dominion on 14 August 1947.",
+      "Jinnah was sworn in as the first Governor-General on 15 August.",
     ],
     sourceIds: [
       "na-parliamentary-history",

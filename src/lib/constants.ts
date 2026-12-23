@@ -23,6 +23,7 @@ export const NAV_LINKS = [
   { label: "Museum", shortLabel: "Museum", href: "/museum" },
   { label: "Interactive Map", shortLabel: "Map", href: "/interactive-map" },
   { label: "Legacy", shortLabel: "Legacy", href: "/legacy" },
+  { label: "Family Tree", shortLabel: "Family", href: "/family-tree" },
   { label: "Sources", shortLabel: "Sources", href: "/sources" },
 ] as const;
 
